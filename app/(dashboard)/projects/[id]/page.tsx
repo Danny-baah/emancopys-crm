@@ -52,7 +52,7 @@ export default async function ProjectDetailPage({
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h1 className="font-serif text-2xl font-medium text-[#182922]">
                 {project.projectNumber}
               </h1>

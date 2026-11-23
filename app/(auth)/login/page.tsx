@@ -77,6 +77,21 @@ function LoginForm() {
   return (
     <div className="w-full max-w-[450px]">
       <div className="rounded-[28px] bg-white p-8 sm:p-11 shadow-[0_22px_55px_-12px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.02)] border border-black/[0.04]">
+        {/* Mobile-only brand logo header */}
+        <div className="lg:hidden flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 rounded-xl bg-[#062e26] text-white flex items-center justify-center font-serif text-lg font-bold shadow-xs">
+            E
+          </div>
+          <div>
+            <div className="font-serif text-xl font-normal text-[#13231c] leading-tight">
+              EmanCopys
+            </div>
+            <div className="text-[10px] font-semibold tracking-[0.25em] text-[#708078] uppercase">
+              CRM Workspace
+            </div>
+          </div>
+        </div>
+
         {/* Card Header */}
         <div className="mb-7">
           <div className="inline-block">
@@ -243,8 +258,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#fbf8f5]">
-      {/* LEFT BRAND PANEL (Deep pine green) */}
-      <section className="relative w-full lg:w-[47%] bg-[#062e26] text-white flex flex-col justify-between overflow-hidden p-8 sm:p-12 lg:p-16 shrink-0">
+      {/* LEFT BRAND PANEL (Deep pine green, desktop only) */}
+      <section className="hidden lg:flex relative w-full lg:w-[47%] bg-[#062e26] text-white flex-col justify-between overflow-hidden p-8 sm:p-12 lg:p-16 shrink-0">
         {/* Subtle decorative layered curves in top-left */}
         <div className="absolute top-0 left-0 w-80 h-80 pointer-events-none opacity-40">
           <svg viewBox="0 0 400 400" fill="none" className="w-full h-full">
@@ -533,7 +548,7 @@ export default function LoginPage() {
       </section>
 
       {/* RIGHT CANVAS PANEL (Warm ivory canvas with pastel organic blobs) */}
-      <section className="relative flex-1 bg-[#fbf8f5] flex items-center justify-center p-6 sm:p-10 lg:p-16 overflow-hidden min-h-[600px]">
+      <section className="relative flex-1 bg-[#fbf8f5] flex items-center justify-center p-4 sm:p-10 lg:p-16 overflow-hidden min-h-screen lg:min-h-[600px]">
         {/* Pastel organic corner blob (Top-Right: soft blush pink) */}
         <div className="absolute top-0 right-0 w-[240px] sm:w-[320px] lg:w-[380px] h-[220px] sm:h-[280px] pointer-events-none z-0">
           <svg

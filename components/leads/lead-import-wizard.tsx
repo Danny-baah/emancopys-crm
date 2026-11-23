@@ -705,7 +705,7 @@ export function LeadImportWizard({
 
           {/* Preview Table */}
           <div className="overflow-x-auto max-h-[380px] border border-[#e8ecea] rounded-2xl">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[700px] text-left text-xs">
               <thead className="sticky top-0 bg-[#fafbfb] border-b border-[#e8ecea]">
                 <tr className="text-[10px] font-semibold text-[#8a9992] uppercase">
                   <th className="py-2.5 px-3">Row</th>

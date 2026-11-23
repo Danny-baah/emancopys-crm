@@ -250,7 +250,7 @@ export function CustomerTable({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[760px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[#f0f3f1] text-[10px] font-semibold tracking-wider text-[#8a9992] uppercase bg-[#fafbfb]/60">
                   <th className="py-3.5 pl-5 pr-3 w-10">

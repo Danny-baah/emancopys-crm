@@ -76,7 +76,7 @@ export function SalesStatusModal({
             <label className="block text-xs font-semibold text-[#182922] mb-2 uppercase tracking-wider">
               Select Sales Stage
             </label>
-            <div className="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
               {ORDERED_SALES_STATUSES.map((status) => {
                 const conf = SALES_STATUS_CONFIG[status];
                 const isSelected = selectedStatus === status;

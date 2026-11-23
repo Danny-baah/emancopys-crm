@@ -94,7 +94,7 @@ export function ProjectStatusModal({
             <label className="block text-xs font-semibold text-[#182922] mb-2 uppercase tracking-wider">
               Select Production Stage (1 to 14)
             </label>
-            <div className="grid grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
               {ORDERED_PROJECT_STATUSES.map((status) => {
                 const conf = PROJECT_STATUS_CONFIG[status];
                 const isSelected = selectedStatus === status;

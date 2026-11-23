@@ -47,7 +47,7 @@ export default async function QuotationDetailPage({
           <span>Back to Quotations</span>
         </Link>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <Link
             href={`/quotations/${quotation.id}/edit`}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#ece8e3] bg-white text-xs font-semibold text-[#182922] hover:bg-[#f4f7f6] transition-colors shadow-2xs"
@@ -69,7 +69,7 @@ export default async function QuotationDetailPage({
       </div>
 
       {/* Printable / Clean Quotation Sheet */}
-      <div className="bg-white rounded-3xl border border-[#ece8e3] shadow-md p-8 sm:p-12 space-y-8">
+      <div className="bg-white rounded-3xl border border-[#ece8e3] shadow-md p-5 sm:p-8 md:p-12 space-y-6 sm:space-y-8">
         {/* Document Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-[#ece8e3] pb-8">
           <div>

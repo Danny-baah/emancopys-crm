@@ -74,7 +74,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
       </div>
 
       {/* Main Order Card */}
-      <div className="bg-white rounded-3xl border border-[#ece8e3] shadow-md p-8 sm:p-10 space-y-8">
+      <div className="bg-white rounded-3xl border border-[#ece8e3] shadow-md p-5 sm:p-8 md:p-10 space-y-6 sm:space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-[#ece8e3] pb-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#8aa9a1] uppercase tracking-wider">

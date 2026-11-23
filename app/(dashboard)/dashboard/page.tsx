@@ -411,7 +411,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* 3. Pipeline & Operations Operational Row (Metrics 2, 3, 4, 5, 6) */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         {/* Metric 2: New Leads */}
         <Link
           href="/leads?status=NEW"
@@ -488,7 +488,7 @@ export default async function DashboardPage() {
         {/* Metric 6: Ongoing Projects */}
         <Link
           href="/projects"
-          className="p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#083d34] transition-all shadow-xs group"
+          className="col-span-2 sm:col-span-1 p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#083d34] transition-all shadow-xs group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-[#708078] uppercase tracking-wider">
@@ -528,7 +528,7 @@ export default async function DashboardPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[700px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#f0f3f1] text-[10px] font-semibold tracking-wider text-[#8a9992] uppercase">
                 <th className="pb-3 font-semibold">Team Member</th>

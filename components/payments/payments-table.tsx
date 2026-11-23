@@ -106,7 +106,7 @@ export function PaymentsTable({
   return (
     <div className="bg-white rounded-3xl border border-[#e8ecea] shadow-xs overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[760px] text-left text-xs">
           <thead>
             <tr className="border-b border-[#f0f3f1] bg-[#fbfaf8] text-[10px] font-semibold tracking-wider text-[#8a9992] uppercase">
               <th className="py-3.5 px-6 font-semibold">Payment No.</th>

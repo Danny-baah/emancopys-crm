@@ -120,7 +120,7 @@ export default async function LeadDetailsPage({ params }: LeadDetailsPageProps) 
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Leads Directory</span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <h1 className="font-serif text-3xl lg:text-4xl font-normal text-[#13231c] tracking-tight">
               {lead.companyName}
             </h1>

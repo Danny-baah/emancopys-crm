@@ -16,6 +16,7 @@ import {
   Sparkles,
   BarChart3,
   Settings,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -47,11 +48,22 @@ const upcomingModules: { name: string; icon: React.ElementType }[] = [
   { name: "Settings", icon: Settings },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  className?: string;
+  onClose?: () => void;
+  isMobile?: boolean;
+}
+
+export function Sidebar({ className, onClose, isMobile }: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="relative w-64 lg:w-72 bg-[#062e26] text-white shrink-0 flex flex-col min-h-screen justify-between overflow-hidden select-none border-r border-[#093c32]">
+    <aside
+      className={cn(
+        "relative w-64 lg:w-72 bg-[#062e26] text-white shrink-0 flex flex-col h-full min-h-screen justify-between overflow-hidden select-none border-r border-[#093c32]",
+        className
+      )}
+    >
       {/* Subtle top wave decoration */}
       <div className="absolute top-0 left-0 w-64 h-64 pointer-events-none opacity-30 z-0">
         <svg viewBox="0 0 300 300" fill="none" className="w-full h-full">
@@ -65,43 +77,57 @@ export function Sidebar() {
       {/* Main Navigation Content */}
       <div className="relative z-10 flex-1 flex flex-col p-6 overflow-y-auto">
         {/* Brand Header */}
-        <div className="flex items-center gap-3.5 mb-8">
-          {/* Stylized Ribbon 'E' Monogram Logo */}
-          <div className="w-10 h-10 shrink-0 flex items-center justify-center">
-            <svg
-              viewBox="0 0 44 44"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-full"
+        <div className="flex items-center justify-between gap-3.5 mb-8">
+          <div className="flex items-center gap-3.5">
+            {/* Stylized Ribbon 'E' Monogram Logo */}
+            <div className="w-10 h-10 shrink-0 flex items-center justify-center">
+              <svg
+                viewBox="0 0 44 44"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-full h-full"
+              >
+                <defs>
+                  <linearGradient id="sidebarLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#f5adb2" />
+                    <stop offset="100%" stopColor="#d7727b" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 10 9 C 10 9 24 9 32 9 C 34.5 9 36 10.8 34.5 13 C 33 15.2 31 15.5 28.5 15.5 L 14.5 15.5 C 12 15.5 10 17.5 10 20 L 10 9 Z"
+                  fill="url(#sidebarLogoGrad)"
+                />
+                <path
+                  d="M 10 19 L 26 19 C 28.2 19 29.5 20.6 28.2 22.5 C 27 24.4 25.2 24.5 23 24.5 L 10 24.5 Z"
+                  fill="url(#sidebarLogoGrad)"
+                />
+                <path
+                  d="M 10 28 L 29 28 C 31.5 28 33.5 29.8 32 32 C 30.5 34.2 28.5 35 25.5 35 L 10 35 C 7.5 35 7.5 28 10 28 Z"
+                  fill="url(#sidebarLogoGrad)"
+                />
+              </svg>
+            </div>
+            <div>
+              <div className="font-serif text-xl font-normal tracking-tight text-white leading-tight">
+                EmanCopys
+              </div>
+              <div className="text-[10px] font-semibold tracking-[0.3em] text-[#d4e1dd] uppercase pl-0.5">
+                CRM
+              </div>
+            </div>
+          </div>
+
+          {/* Close button for mobile drawer */}
+          {isMobile && onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 text-[#9ab7b0] hover:text-white rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="Close menu"
             >
-              <defs>
-                <linearGradient id="sidebarLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#f5adb2" />
-                  <stop offset="100%" stopColor="#d7727b" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 10 9 C 10 9 24 9 32 9 C 34.5 9 36 10.8 34.5 13 C 33 15.2 31 15.5 28.5 15.5 L 14.5 15.5 C 12 15.5 10 17.5 10 20 L 10 9 Z"
-                fill="url(#sidebarLogoGrad)"
-              />
-              <path
-                d="M 10 19 L 26 19 C 28.2 19 29.5 20.6 28.2 22.5 C 27 24.4 25.2 24.5 23 24.5 L 10 24.5 Z"
-                fill="url(#sidebarLogoGrad)"
-              />
-              <path
-                d="M 10 28 L 29 28 C 31.5 28 33.5 29.8 32 32 C 30.5 34.2 28.5 35 25.5 35 L 10 35 C 7.5 35 7.5 28 10 28 Z"
-                fill="url(#sidebarLogoGrad)"
-              />
-            </svg>
-          </div>
-          <div>
-            <div className="font-serif text-xl font-normal tracking-tight text-white leading-tight">
-              EmanCopys
-            </div>
-            <div className="text-[10px] font-semibold tracking-[0.3em] text-[#d4e1dd] uppercase pl-0.5">
-              CRM
-            </div>
-          </div>
+              <X className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
         {/* Section 1: Core Workspace */}
@@ -121,6 +147,7 @@ export function Sidebar() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  onClick={onClose}
                   className={cn(
                     "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all",
                     isActive
@@ -155,6 +182,7 @@ export function Sidebar() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  onClick={onClose}
                   className={cn(
                     "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all",
                     isActive
@@ -203,7 +231,7 @@ export function Sidebar() {
       </div>
 
       {/* Botanical Pink Leaf Illustration in bottom-right corner */}
-      <div className="absolute bottom-0 right-0 w-[180px] h-[220px] pointer-events-none z-0">
+      <div className="absolute bottom-0 right-0 w-[180px] h-[220px] pointer-events-none z-0 opacity-80 sm:opacity-100">
         <svg
           viewBox="0 0 240 280"
           fill="none"

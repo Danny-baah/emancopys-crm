@@ -55,7 +55,7 @@ export default async function SaleDetailPage({ params }: SaleDetailPageProps) {
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h1 className="font-serif text-2xl font-medium text-[#182922]">
                 {sale.title}
               </h1>
@@ -97,7 +97,7 @@ export default async function SaleDetailPage({ params }: SaleDetailPageProps) {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <Link
             href={`/sales/${sale.id}/edit`}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#ece8e3] bg-white text-xs font-medium text-[#182922] hover:bg-[#f4f7f6] transition-colors shadow-xs"
