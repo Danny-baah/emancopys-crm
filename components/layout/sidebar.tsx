@@ -61,12 +61,13 @@ export function Sidebar({ className, onClose, isMobile }: SidebarProps) {
   return (
     <aside
       className={cn(
-        "relative w-64 lg:w-72 bg-[#0f1413] text-white shrink-0 flex flex-col h-full min-h-screen justify-between overflow-hidden select-none border-r border-[#1a2321]",
+        "relative w-64 lg:w-72 bg-[#0f1413] text-white shrink-0 flex flex-col justify-between overflow-hidden select-none border-r border-[#1a2321]",
+        isMobile ? "h-full min-h-screen" : "h-screen sticky top-0",
         className
       )}
     >
       {/* Main Navigation Content */}
-      <div className="relative z-10 flex-1 flex flex-col p-6 overflow-y-auto">
+      <div className="relative z-10 flex-1 flex flex-col p-6 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {/* Brand Header */}
         <div className="flex items-center justify-between gap-3 mb-8">
           <Link href="/dashboard" className="flex items-center gap-3">
