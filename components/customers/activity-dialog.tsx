@@ -60,7 +60,7 @@ export function ActivityDialog({ customerId, customerName }: ActivityDialogProps
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="h-10 px-4 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] active:bg-[#063029] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+        className="h-10 px-4 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] active:bg-[#0f1413] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
       >
         <Plus className="w-3.5 h-3.5 stroke-[2.2]" />
         <span>Log Activity</span>
@@ -84,7 +84,7 @@ export function ActivityDialog({ customerId, customerName }: ActivityDialogProps
               </label>
               <select
                 id="activityType"
-                className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
                 {...register("activityType")}
                 disabled={isSubmitting}
               >
@@ -110,7 +110,7 @@ export function ActivityDialog({ customerId, customerName }: ActivityDialogProps
                 placeholder="e.g. Discussed Q4 print requirements and unit pricing"
                 {...register("title")}
                 disabled={isSubmitting}
-                className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
               {errors.title && (
                 <p className="text-[11px] text-red-600 font-medium">{errors.title.message}</p>
@@ -127,7 +127,7 @@ export function ActivityDialog({ customerId, customerName }: ActivityDialogProps
                 placeholder="Key takeaways, action items, next steps, or customer feedback..."
                 {...register("description")}
                 disabled={isSubmitting}
-                className="w-full px-3.5 py-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full px-3.5 py-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
               {errors.description && (
                 <p className="text-[11px] text-red-600 font-medium">
@@ -148,7 +148,7 @@ export function ActivityDialog({ customerId, customerName }: ActivityDialogProps
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-10 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] active:bg-[#063029] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
+                className="h-10 px-5 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] active:bg-[#0f1413] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>

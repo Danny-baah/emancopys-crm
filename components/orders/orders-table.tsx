@@ -98,7 +98,7 @@ export function OrdersTable({
                     <td className="py-3.5 px-4">
                       <Link
                         href={`/orders/${o.id}`}
-                        className="font-bold text-[#062e26] hover:underline"
+                        className="font-bold text-[#0f0e0c] hover:underline"
                       >
                         {o.orderNumber}
                       </Link>
@@ -133,7 +133,7 @@ export function OrdersTable({
 
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-1.5">
-                        <div className="w-5 h-5 rounded-full bg-[#062e26] text-white text-[9px] flex items-center justify-center font-bold">
+                        <div className="w-5 h-5 rounded-full bg-[#0f0e0c] text-white text-[9px] flex items-center justify-center font-bold">
                           {o.responsibleEmployee.name.charAt(0)}
                         </div>
                         <span className="text-xs text-[#2c4035]">
@@ -147,9 +147,9 @@ export function OrdersTable({
                       {o.project ? (
                         <Link
                           href={`/projects/${o.project.id}`}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#062e26] text-white text-[11px] font-medium hover:bg-[#0b4337] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#0f1413] text-white border border-[#1a2321] text-[11px] font-medium hover:bg-[#1f4847] transition-colors"
                         >
-                          <Briefcase className="w-3 h-3 text-[#f5adb2]" />
+                          <Briefcase className="w-3 h-3 text-[#4a8b87]" />
                           <span>{o.project.projectNumber}</span>
                         </Link>
                       ) : (

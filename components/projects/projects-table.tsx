@@ -100,7 +100,7 @@ export function ProjectsTable({
                       <td className="py-3.5 px-4">
                         <Link
                           href={`/projects/${p.id}`}
-                          className="font-bold text-[#062e26] hover:underline"
+                          className="font-bold text-[#0f0e0c] hover:underline"
                         >
                           {p.projectNumber}
                         </Link>
@@ -135,7 +135,7 @@ export function ProjectsTable({
                         <div className="flex items-center gap-2">
                           <div className="flex-1 bg-[#f4f7f6] rounded-full h-2 overflow-hidden border border-[#ece8e3]">
                             <div
-                              className="bg-[#062e26] h-full rounded-full transition-all duration-300"
+                              className="bg-[#0f0e0c] h-full rounded-full transition-all duration-300"
                               style={{ width: `${percent}%` }}
                             />
                           </div>
@@ -148,7 +148,7 @@ export function ProjectsTable({
                       <td className="py-3.5 px-4">
                         {p.assignedTo ? (
                           <div className="flex items-center gap-1.5">
-                            <div className="w-5 h-5 rounded-full bg-[#062e26] text-white text-[9px] flex items-center justify-center font-bold">
+                            <div className="w-5 h-5 rounded-full bg-[#0f0e0c] text-white text-[9px] flex items-center justify-center font-bold">
                               {p.assignedTo.name.charAt(0)}
                             </div>
                             <span className="text-xs text-[#2c4035]">

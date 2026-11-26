@@ -113,7 +113,7 @@ export function EmployeeForm({ initialData, isSelf }: EmployeeFormProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Sarah Jenkins"
-              className="pl-10 rounded-xl border-[#e1e6e3] text-sm focus:border-[#083d34]"
+              className="pl-10 rounded-xl border-[#e1e6e3] text-sm focus:border-[#1f4847]"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ export function EmployeeForm({ initialData, isSelf }: EmployeeFormProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="sarah.jenkins@emancopys.com"
-              className="pl-10 rounded-xl border-[#e1e6e3] text-sm focus:border-[#083d34]"
+              className="pl-10 rounded-xl border-[#e1e6e3] text-sm focus:border-[#1f4847]"
             />
           </div>
           <p className="text-[11px] text-[#708078]">
@@ -209,7 +209,7 @@ export function EmployeeForm({ initialData, isSelf }: EmployeeFormProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={isEditing ? "••••••••" : "Minimum 8 characters"}
-              className="pl-10 rounded-xl border-[#e1e6e3] text-sm focus:border-[#083d34]"
+              className="pl-10 rounded-xl border-[#e1e6e3] text-sm focus:border-[#1f4847]"
             />
           </div>
           <p className="text-[11px] text-[#708078]">
@@ -231,7 +231,7 @@ export function EmployeeForm({ initialData, isSelf }: EmployeeFormProps) {
           <Button
             type="submit"
             disabled={loading}
-            className="bg-[#083d34] hover:bg-[#062e26] text-white rounded-xl text-xs gap-1.5"
+            className="bg-[#1f4847] hover:bg-[#1f4847] text-white rounded-xl text-xs gap-1.5"
           >
             {loading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             <span>{isEditing ? "Update Employee" : "Create Account"}</span>

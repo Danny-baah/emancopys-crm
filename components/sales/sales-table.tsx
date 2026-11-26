@@ -126,7 +126,7 @@ export function SalesTable({
                     >
                       {/* Deal & Company */}
                       <td className="py-3.5 px-4">
-                        <div className="font-semibold text-sm text-[#182922] group-hover:text-[#062e26]">
+                        <div className="font-semibold text-sm text-[#182922] group-hover:text-[#0f0e0c]">
                           <Link href={`/sales/${sale.id}`} className="hover:underline">
                             {sale.title}
                           </Link>
@@ -170,7 +170,7 @@ export function SalesTable({
                       <td className="py-3.5 px-4">
                         {sale.assignedTo ? (
                           <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-[#062e26] text-white text-[10px] flex items-center justify-center font-bold">
+                            <div className="w-6 h-6 rounded-full bg-[#0f0e0c] text-white text-[10px] flex items-center justify-center font-bold">
                               {sale.assignedTo.name.charAt(0)}
                             </div>
                             <span className="text-xs text-[#2c4035]">

@@ -173,7 +173,7 @@ export function CustomerServicesCard({
               className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-[#faf8f5] border border-[#f0eee9] hover:border-[#e1e6e3] transition-colors gap-4"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white border border-[#e1e6e3] flex items-center justify-center text-[#083d34] font-semibold text-xs shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-xl bg-white border border-[#e1e6e3] flex items-center justify-center text-[#1f4847] font-semibold text-xs shrink-0 mt-0.5">
                   <Sparkles className="w-4 h-4 text-[#8aa9a1]" />
                 </div>
                 <div>
@@ -199,7 +199,7 @@ export function CustomerServicesCard({
                     {item.declinedDate && (
                       <>
                         <span>•</span>
-                        <span className="text-[#c95965]">Declined: {formatDate(item.declinedDate)}</span>
+                        <span className="text-[#9b1c1c]">Declined: {formatDate(item.declinedDate)}</span>
                       </>
                     )}
                   </div>
@@ -231,7 +231,7 @@ export function CustomerServicesCard({
                     variant="outline"
                     disabled={updatingId === item.id}
                     onClick={() => handleQuickStatus(item.id, ServiceStatus.DECLINED)}
-                    className="h-8 rounded-xl text-[11px] bg-white border-[#fad5d9] text-[#c95965] hover:bg-[#fef1f2] gap-1"
+                    className="h-8 rounded-xl text-[11px] bg-white border-[#fbd5d5] text-[#9b1c1c] hover:bg-[#fdf2f2] gap-1"
                   >
                     <span>Declined</span>
                   </Button>

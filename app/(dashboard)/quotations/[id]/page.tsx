@@ -60,7 +60,7 @@ export default async function QuotationDetailPage({
             href={`/orders/new?quotationId=${quotation.id}&customerId=${quotation.customerId}${
               quotation.saleId ? `&saleId=${quotation.saleId}` : ""
             }`}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#062e26] text-white text-xs font-semibold hover:bg-[#0b4337] transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f0e0c] text-white text-xs font-semibold hover:bg-[#1f4847] transition-all shadow-xs"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>Convert to Confirmed Order</span>
@@ -74,7 +74,7 @@ export default async function QuotationDetailPage({
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-[#ece8e3] pb-8">
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#062e26] text-white flex items-center justify-center font-serif text-xl font-bold shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#0f0e0c] text-white flex items-center justify-center font-serif text-xl font-bold shadow-xs">
                 E
               </div>
               <div>
@@ -95,7 +95,7 @@ export default async function QuotationDetailPage({
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#8aa9a1]">
               Commercial Quotation
             </span>
-            <div className="font-serif text-2xl font-bold text-[#062e26] mt-0.5">
+            <div className="font-serif text-2xl font-bold text-[#0f0e0c] mt-0.5">
               {quotation.quotationNumber}
             </div>
             <div className="text-xs text-[#708078] mt-1 space-y-0.5">
@@ -198,7 +198,7 @@ export default async function QuotationDetailPage({
                 <td className="py-3.5 px-4 font-bold text-xs text-[#182922] uppercase tracking-wider">
                   Total Quoted Amount
                 </td>
-                <td className="py-3.5 px-4 text-right font-serif text-lg font-bold text-[#062e26]">
+                <td className="py-3.5 px-4 text-right font-serif text-lg font-bold text-[#0f0e0c]">
                   GHS {quotation.quotationPrice.toLocaleString()}
                 </td>
               </tr>
@@ -210,7 +210,7 @@ export default async function QuotationDetailPage({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fcfbf9] border border-[#ece8e3]">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-semibold text-[#708078]">Current Status:</span>
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#062e26] text-white">
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#0f0e0c] text-white">
               {quotation.status}
             </span>
             <form
@@ -227,7 +227,7 @@ export default async function QuotationDetailPage({
                 name="status"
                 defaultValue={quotation.status}
                 aria-label="Update Quotation Status"
-                className="h-8 px-2.5 rounded-lg border border-[#ece8e3] bg-white text-xs font-semibold text-[#182922] focus:outline-none focus:border-[#062e26] cursor-pointer"
+                className="h-8 px-2.5 rounded-lg border border-[#ece8e3] bg-white text-xs font-semibold text-[#182922] focus:outline-none focus:border-[#1f4847] cursor-pointer"
               >
                 {Object.values(QuotationStatus).map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -235,7 +235,7 @@ export default async function QuotationDetailPage({
               </select>
               <button
                 type="submit"
-                className="h-8 px-3 rounded-lg bg-[#062e26] text-white text-xs font-semibold hover:bg-[#0b4337] transition-colors cursor-pointer"
+                className="h-8 px-3 rounded-lg bg-[#0f0e0c] text-white text-xs font-semibold hover:bg-[#1f4847] transition-colors cursor-pointer"
               >
                 Save
               </button>
@@ -248,7 +248,7 @@ export default async function QuotationDetailPage({
               <span>Converted into Order {quotation.orders[0].orderNumber}</span>
               <Link
                 href={`/orders/${quotation.orders[0].id}`}
-                className="underline font-bold ml-1 hover:text-[#062e26]"
+                className="underline font-bold ml-1 hover:text-[#0f0e0c]"
               >
                 View Order
               </Link>

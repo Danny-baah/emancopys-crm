@@ -108,7 +108,7 @@ export function OrderPaymentsCard({ order }: OrderPaymentsCardProps) {
         );
       case PaymentStatus.OVERDUE:
         return (
-          <Badge className="bg-[#fef1f2] text-[#c95965] border-[#fad5d9] px-2.5 py-1 text-xs font-medium gap-1">
+          <Badge className="bg-[#fdf2f2] text-[#9b1c1c] border-[#fbd5d5] px-2.5 py-1 text-xs font-medium gap-1">
             <AlertCircle className="w-3.5 h-3.5" />
             <span>Overdue</span>
           </Badge>
@@ -234,7 +234,7 @@ export function OrderPaymentsCard({ order }: OrderPaymentsCardProps) {
               type="submit"
               size="sm"
               disabled={loadingDates}
-              className="bg-[#083d34] hover:bg-[#062e26] text-white rounded-xl text-xs gap-1"
+              className="bg-[#1f4847] hover:bg-[#1f4847] text-white rounded-xl text-xs gap-1"
             >
               {loadingDates && <Loader2 className="w-3 h-3 animate-spin" />}
               <span>Save Changes</span>
@@ -271,14 +271,14 @@ export function OrderPaymentsCard({ order }: OrderPaymentsCardProps) {
         </div>
 
         {/* Outstanding Balance */}
-        <div className="p-4 rounded-2xl bg-[#fef1f2]/70 border border-[#fad5d9]">
-          <span className="text-[11px] font-medium text-[#c95965] block">
+        <div className="p-4 rounded-2xl bg-[#faf6f0] border border-[#ebdccb]">
+          <span className="text-[11px] font-medium text-[#96601a] block">
             Outstanding Amount
           </span>
-          <span className="font-serif text-xl font-semibold text-[#c95965] mt-1 block">
+          <span className="font-serif text-xl font-semibold text-[#96601a] mt-1 block">
             {formatCurrency(outstandingBalance)}
           </span>
-          <span className="text-[10px] text-[#c95965] mt-0.5 block font-medium">
+          <span className="text-[10px] text-[#786c5e] mt-0.5 block font-medium">
             Remaining balance
           </span>
         </div>
@@ -311,7 +311,7 @@ export function OrderPaymentsCard({ order }: OrderPaymentsCardProps) {
       {/* Payment History List */}
       <div>
         <h4 className="font-serif text-sm font-semibold text-[#182922] mb-3 flex items-center gap-1.5">
-          <FileText className="w-4 h-4 text-[#083d34]" />
+          <FileText className="w-4 h-4 text-[#1f4847]" />
           <span>Payment History ({order.payments.length})</span>
         </h4>
 
@@ -327,7 +327,7 @@ export function OrderPaymentsCard({ order }: OrderPaymentsCardProps) {
                 className="flex items-center justify-between p-3.5 rounded-2xl bg-[#faf8f5] border border-[#f0eee9] hover:border-[#e1e6e3] transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-white border border-[#e1e6e3] flex items-center justify-center font-mono text-[10px] font-bold text-[#083d34]">
+                  <div className="w-8 h-8 rounded-xl bg-white border border-[#e1e6e3] flex items-center justify-center font-mono text-[10px] font-bold text-[#1f4847]">
                     €
                   </div>
                   <div>

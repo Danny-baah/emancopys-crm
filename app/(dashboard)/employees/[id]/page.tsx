@@ -86,7 +86,7 @@ export default async function EmployeeDetailPage({
       {/* 2. Employee Profile Header Card */}
       <div className="bg-white rounded-3xl p-7 lg:p-8 border border-[#e8ecea] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-3xl bg-[#083d34] text-white font-serif text-2xl flex items-center justify-center shrink-0">
+          <div className="w-16 h-16 rounded-3xl bg-[#1f4847] text-white font-serif text-2xl flex items-center justify-center shrink-0">
             {initials}
           </div>
           <div>
@@ -117,7 +117,7 @@ export default async function EmployeeDetailPage({
                   <span>Active Account</span>
                 </Badge>
               ) : (
-                <Badge className="bg-[#fef1f2] text-[#c95965] border-[#fad5d9] text-[10px] font-medium gap-1">
+                <Badge className="bg-[#faf6f0] text-[#786c5e] border-[#ebdccb] text-[10px] font-medium gap-1">
                   <XCircle className="w-3 h-3" />
                   <span>Account Deactivated</span>
                 </Badge>
@@ -186,14 +186,14 @@ export default async function EmployeeDetailPage({
         </div>
 
         {/* Metric 4: Conversations Documented */}
-        <div className="p-5 rounded-2xl bg-[#fef1f2] border border-[#fcd9dd]">
-          <span className="text-[11px] font-medium text-[#c95965] block">
+        <div className="p-5 rounded-2xl bg-[#eef5f4] border border-[#cbe2df]">
+          <span className="text-[11px] font-medium text-[#1f4847] block">
             4. Conversations Logged
           </span>
-          <span className="font-serif text-3xl font-semibold text-[#c95965] mt-2 block">
+          <span className="font-serif text-3xl font-semibold text-[#1f4847] mt-2 block">
             {metrics.conversationsDocumented}
           </span>
-          <span className="text-[10px] text-[#c95965] mt-1 block">
+          <span className="text-[10px] text-[#5f706b] mt-1 block">
             Comms, calls & meetings
           </span>
         </div>
@@ -225,7 +225,7 @@ export default async function EmployeeDetailPage({
         </div>
 
         {/* Metric 7: Revenue Generated (Featured) */}
-        <div className="p-5 rounded-2xl bg-[#062e26] text-white shadow-xs">
+        <div className="p-5 rounded-2xl bg-[#0f0e0c] text-white shadow-xs">
           <span className="text-[11px] font-medium text-[#9ab7b0] block">
             7. Revenue Generated
           </span>
@@ -257,7 +257,7 @@ export default async function EmployeeDetailPage({
         <div className="bg-white rounded-3xl p-6 lg:p-7 border border-[#e8ecea] shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-serif text-base font-semibold text-[#182922] flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-[#083d34]" />
+              <Briefcase className="w-4 h-4 text-[#1f4847]" />
               <span>Attributed Won Orders ({wonOrders.length})</span>
             </h3>
             <Link
@@ -282,7 +282,7 @@ export default async function EmployeeDetailPage({
                   <div>
                     <Link
                       href={`/orders/${o.id}`}
-                      className="font-mono text-xs font-semibold text-[#083d34] hover:underline"
+                      className="font-mono text-xs font-semibold text-[#1f4847] hover:underline"
                     >
                       {o.orderNumber}
                     </Link>
@@ -349,7 +349,7 @@ export default async function EmployeeDetailPage({
       <div className="bg-white rounded-3xl p-6 lg:p-7 border border-[#e8ecea] shadow-xs">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-serif text-base font-semibold text-[#182922] flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#083d34]" />
+            <Clock className="w-4 h-4 text-[#1f4847]" />
             <span>Recent Logged Actions</span>
           </h3>
           <Link

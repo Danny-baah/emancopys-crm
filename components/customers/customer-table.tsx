@@ -104,7 +104,7 @@ export function CustomerTable({
     }
     if (ind.includes("publish") || ind.includes("print")) {
       return {
-        bg: "bg-[#fdeef0] text-[#c95965] border-[#fad5d9]",
+        bg: "bg-[#eef5f4] text-[#1f4847] border-[#cbe2df]",
         label: industry || "Publishing",
       };
     }
@@ -154,8 +154,8 @@ export function CustomerTable({
         );
       case ActivityType.MEETING:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#fdeef0] text-[#c95965] border border-[#fad5d9]">
-            <Calendar className="w-3 h-3 text-[#c95965]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#eef5f4] text-[#1f4847] border border-[#cbe2df]">
+            <Calendar className="w-3 h-3 text-[#1f4847]" />
             <span>Meeting</span>
           </span>
         );
@@ -195,7 +195,7 @@ export function CustomerTable({
   function getAvatarColor(name: string) {
     const colors = [
       "bg-[#fdeee9] text-[#c76545]",
-      "bg-[#fdeef0] text-[#c95965]",
+      "bg-[#eef5f4] text-[#1f4847]",
       "bg-[#e8f6ed] text-[#2d7a4f]",
       "bg-[#eef7f3] text-[#34785c]",
       "bg-[#f1edfb] text-[#6d51c7]",
@@ -241,7 +241,7 @@ export function CustomerTable({
                     params.set("page", "1");
                     router.push(`${pathname}?${params.toString()}`);
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] text-white text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+                  className="px-4 py-2 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] text-white text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
                 >
                   Clear search & filters
                 </button>
@@ -261,7 +261,7 @@ export function CustomerTable({
                         customers.length > 0
                       }
                       onChange={toggleSelectAll}
-                      className="w-4 h-4 rounded border-[#cbd5d0] text-[#083d34] focus:ring-[#083d34] cursor-pointer"
+                      className="w-4 h-4 rounded border-[#cbd5d0] text-[#1f4847] focus:ring-[#1f4847] cursor-pointer"
                     />
                   </th>
                   <th className="py-3.5 px-3 font-semibold">Customer / Company</th>
@@ -301,7 +301,7 @@ export function CustomerTable({
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectRow(c.id)}
-                          className="w-4 h-4 rounded border-[#cbd5d0] text-[#083d34] focus:ring-[#083d34] cursor-pointer"
+                          className="w-4 h-4 rounded border-[#cbd5d0] text-[#1f4847] focus:ring-[#1f4847] cursor-pointer"
                         />
                       </td>
 
@@ -317,7 +317,7 @@ export function CustomerTable({
                             {initials}
                           </div>
                           <div>
-                            <div className="font-semibold text-xs text-[#182922] group-hover:text-[#083d34] transition-colors">
+                            <div className="font-semibold text-xs text-[#182922] group-hover:text-[#1f4847] transition-colors">
                               {c.companyName}
                             </div>
                             <div className="text-[11px] text-[#708078] flex items-center gap-1 mt-0.5">
@@ -347,7 +347,7 @@ export function CustomerTable({
                         {c.phone ? (
                           <a
                             href={`tel:${c.phone}`}
-                            className="inline-flex items-center gap-1.5 text-[#3c4c45] hover:text-[#083d34] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-[#3c4c45] hover:text-[#1f4847] transition-colors"
                           >
                             <Phone className="w-3.5 h-3.5 text-[#8a9992]" />
                             <span>{c.phone}</span>
@@ -360,7 +360,7 @@ export function CustomerTable({
                       {/* Assigned To */}
                       <td className="py-4 px-3">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-[#083d34] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
+                          <div className="w-6 h-6 rounded-full bg-[#1f4847] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
                             {c.assignedTo?.name
                               ? c.assignedTo.name.slice(0, 2).toUpperCase()
                               : "EC"}
@@ -468,7 +468,7 @@ export function CustomerTable({
                   onClick={() => goToPage(p)}
                   className={`w-8 h-8 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#083d34] text-white shadow-2xs"
+                      ? "bg-[#1f4847] text-white shadow-2xs"
                       : "border border-[#e1e6e3] bg-white text-[#556660] hover:border-[#cbd5d0]"
                   }`}
                 >

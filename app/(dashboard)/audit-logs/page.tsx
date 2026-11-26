@@ -104,7 +104,7 @@ export default async function AuditLogsPage({ searchParams }: AuditLogsPageProps
               name="search"
               defaultValue={search}
               placeholder="Search details or ID..."
-              className="w-full h-10 pl-10 pr-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34]"
+              className="w-full h-10 pl-10 pr-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
 
@@ -113,7 +113,7 @@ export default async function AuditLogsPage({ searchParams }: AuditLogsPageProps
             <select
               name="entityType"
               defaultValue={entityType}
-              className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34]"
+              className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               {moduleList.map((m) => (
                 <option key={m.value} value={m.value}>
@@ -128,7 +128,7 @@ export default async function AuditLogsPage({ searchParams }: AuditLogsPageProps
             <select
               name="action"
               defaultValue={action}
-              className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34]"
+              className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               {actionList.map((a) => (
                 <option key={a.value} value={a.value}>
@@ -143,7 +143,7 @@ export default async function AuditLogsPage({ searchParams }: AuditLogsPageProps
             <select
               name="userId"
               defaultValue={userId}
-              className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34]"
+              className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               <option value="">All Team Members</option>
               {users.map((u) => (
@@ -158,7 +158,7 @@ export default async function AuditLogsPage({ searchParams }: AuditLogsPageProps
           <div className="flex gap-2">
             <button
               type="submit"
-              className="flex-1 h-10 bg-[#083d34] hover:bg-[#062e26] text-white rounded-xl text-xs font-medium transition-colors"
+              className="flex-1 h-10 bg-[#1f4847] hover:bg-[#1f4847] text-white rounded-xl text-xs font-medium transition-colors"
             >
               Filter Logs
             </button>

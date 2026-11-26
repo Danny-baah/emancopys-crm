@@ -160,7 +160,7 @@ export function OrderForm({
             </label>
             <select
               {...register("customerId")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               <option value="">-- Select Customer Account --</option>
               {customers.map((c) => (
@@ -183,7 +183,7 @@ export function OrderForm({
             <select
               value={selectedQuotationId || ""}
               onChange={(e) => handleQuotationSelect(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               <option value="">-- None (Direct Order) --</option>
               {quotations.map((q) => (
@@ -203,7 +203,7 @@ export function OrderForm({
             type="text"
             {...register("serviceSold")}
             placeholder="e.g. Website Design, Full-Stack Portal & Stationery Printing"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
           />
           {errors.serviceSold && (
             <p className="text-[11px] text-red-500 mt-1">
@@ -222,7 +222,7 @@ export function OrderForm({
               step="any"
               {...register("totalAmount", { valueAsNumber: true })}
               placeholder="e.g. 20000"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
             {errors.totalAmount && (
               <p className="text-[11px] text-red-500 mt-1">
@@ -240,7 +240,7 @@ export function OrderForm({
               step="any"
               {...register("agreedCommission", { valueAsNumber: true })}
               placeholder="e.g. 2000"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
             {errors.agreedCommission && (
               <p className="text-[11px] text-red-500 mt-1">
@@ -256,7 +256,7 @@ export function OrderForm({
             <input
               type="date"
               {...register("orderDate")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
         </div>
@@ -269,7 +269,7 @@ export function OrderForm({
               </label>
               <select
                 {...register("responsibleEmployeeId")}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
               >
                 <option value="">-- Select Team Member --</option>
                 {employees.map((emp) => (
@@ -296,7 +296,7 @@ export function OrderForm({
             </label>
             <select
               {...register("status")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               <option value={OrderStatus.CONFIRMED}>Confirmed (Ready for Production)</option>
               <option value={OrderStatus.IN_PRODUCTION}>In Production</option>
@@ -314,7 +314,7 @@ export function OrderForm({
             type="checkbox"
             id="autoCreateProject"
             {...register("autoCreateProject")}
-            className="mt-1 w-4 h-4 rounded text-[#062e26] border-[#ece8e3] focus:ring-[#062e26]"
+            className="mt-1 w-4 h-4 rounded text-[#0f0e0c] border-[#ece8e3] focus:ring-[#062e26]"
           />
           <div>
             <label
@@ -343,7 +343,7 @@ export function OrderForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] transition-all shadow-xs"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] transition-all shadow-xs"
         >
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           <span>Record Order</span>

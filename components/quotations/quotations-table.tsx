@@ -125,7 +125,7 @@ export function QuotationsTable({
                     <td className="py-3.5 px-4">
                       <Link
                         href={`/quotations/${q.id}`}
-                        className="font-bold text-[#062e26] hover:underline"
+                        className="font-bold text-[#0f0e0c] hover:underline"
                       >
                         {q.quotationNumber}
                       </Link>
@@ -154,7 +154,7 @@ export function QuotationsTable({
 
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-1.5">
-                        <div className="w-5 h-5 rounded-full bg-[#062e26] text-white text-[9px] flex items-center justify-center font-bold">
+                        <div className="w-5 h-5 rounded-full bg-[#0f0e0c] text-white text-[9px] flex items-center justify-center font-bold">
                           {q.responsibleEmployee.name.charAt(0)}
                         </div>
                         <span className="text-xs text-[#2c4035]">
@@ -222,7 +222,7 @@ export function QuotationsTable({
                             href={`/orders/new?quotationId=${q.id}&customerId=${q.customer.id}${
                               q.sale ? `&saleId=${q.sale.id}` : ""
                             }`}
-                            className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[#062e26] hover:bg-[#e8f1ed]"
+                            className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[#0f0e0c] hover:bg-[#e8f1ed]"
                             onClick={() => setActiveMenuId(null)}
                           >
                             <ShoppingBag className="w-3.5 h-3.5 text-[#1d634d]" />

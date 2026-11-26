@@ -59,7 +59,7 @@ export function LeadStatusStepperClient({
             setSelectedStatus(currentStatus);
             setModalOpen(true);
           }}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1d634d] hover:text-[#062e26] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1d634d] hover:text-[#0f0e0c] transition-colors cursor-pointer"
         >
           <span>Change Stage</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -94,7 +94,7 @@ export function LeadStatusStepperClient({
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value as SalesStatus)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
                 >
                   {ORDERED_SALES_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -117,7 +117,7 @@ export function LeadStatusStepperClient({
                   type="button"
                   disabled={isSubmitting}
                   onClick={handleConfirm}
-                  className="h-10 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                  className="h-10 px-5 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isSubmitting ? "Updating..." : "Save Stage"}
                 </button>

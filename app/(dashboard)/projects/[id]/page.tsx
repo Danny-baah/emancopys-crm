@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({
           <span className="text-xs font-semibold text-[#182922] uppercase tracking-wider">
             14-Stage Production Roadmap
           </span>
-          <span className="text-xs font-bold text-[#062e26]">
+          <span className="text-xs font-bold text-[#0f0e0c]">
             {percent}% Completed (Stage {currentConf.step} of 14)
           </span>
         </div>
@@ -117,7 +117,7 @@ export default async function ProjectDetailPage({
 
               let circleClass = "bg-[#f4f7f6] text-[#708078] border-[#ece8e3]";
               if (isCurrent) {
-                circleClass = "bg-[#062e26] text-white border-[#062e26] ring-4 ring-[#062e26]/10 font-bold";
+                circleClass = "bg-[#0f0e0c] text-white border-[#1a2321] ring-4 ring-[#062e26]/10 font-bold";
               } else if (isPast) {
                 circleClass = "bg-[#e8f1ed] text-[#1d634d] border-[#b8dcd0]";
               }
@@ -133,7 +133,7 @@ export default async function ProjectDetailPage({
                     <span
                       className={`text-[9px] text-center mt-1.5 truncate max-w-[64px] font-medium leading-tight ${
                         isCurrent
-                          ? "text-[#062e26] font-bold"
+                          ? "text-[#0f0e0c] font-bold"
                           : isPast
                           ? "text-[#1d634d]"
                           : "text-[#a0aca6]"
@@ -273,7 +273,7 @@ export default async function ProjectDetailPage({
               </span>
               <Link
                 href={`/orders/${project.order.id}`}
-                className="font-bold text-xs text-[#062e26] hover:underline flex items-center gap-1.5"
+                className="font-bold text-xs text-[#0f0e0c] hover:underline flex items-center gap-1.5"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>{project.order.orderNumber}</span>
@@ -321,7 +321,7 @@ export default async function ProjectDetailPage({
             </h3>
             <div className="space-y-3 max-h-72 overflow-y-auto pr-1 text-xs">
               {project.statusHistory.map((h) => (
-                <div key={h.id} className="border-l-2 border-[#062e26] pl-3 py-0.5">
+                <div key={h.id} className="border-l-2 border-[#1a2321] pl-3 py-0.5">
                   <div className="font-semibold text-[#182922]">
                     {h.fromStatus ? `${h.fromStatus} → ` : ""}
                     {h.toStatus}

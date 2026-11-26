@@ -291,7 +291,7 @@ export function LeadImportWizard({
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold ${
                 currentStep >= 1
-                  ? "bg-[#083d34] text-white shadow-xs"
+                  ? "bg-[#1f4847] text-white shadow-xs"
                   : "bg-[#f0f3f1] text-[#708078]"
               }`}
             >
@@ -313,7 +313,7 @@ export function LeadImportWizard({
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold ${
                 currentStep >= 2
-                  ? "bg-[#083d34] text-white shadow-xs"
+                  ? "bg-[#1f4847] text-white shadow-xs"
                   : "bg-[#f0f3f1] text-[#708078]"
               }`}
             >
@@ -335,7 +335,7 @@ export function LeadImportWizard({
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold ${
                 currentStep >= 3
-                  ? "bg-[#083d34] text-white shadow-xs"
+                  ? "bg-[#1f4847] text-white shadow-xs"
                   : "bg-[#f0f3f1] text-[#708078]"
               }`}
             >
@@ -357,7 +357,7 @@ export function LeadImportWizard({
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold ${
                 currentStep === 4
-                  ? "bg-[#083d34] text-white shadow-xs"
+                  ? "bg-[#1f4847] text-white shadow-xs"
                   : "bg-[#f0f3f1] text-[#708078]"
               }`}
             >
@@ -387,7 +387,7 @@ export function LeadImportWizard({
           </div>
 
           {/* Upload Drop Area */}
-          <div className="relative border-2 border-dashed border-[#d8e0dc] hover:border-[#083d34] rounded-[24px] p-10 text-center transition-colors bg-[#fafbfb]">
+          <div className="relative border-2 border-dashed border-[#d8e0dc] hover:border-[#1f4847] rounded-[24px] p-10 text-center transition-colors bg-[#fafbfb]">
             <input
               type="file"
               accept=".csv,.xlsx,.xls"
@@ -398,7 +398,7 @@ export function LeadImportWizard({
             <div className="flex flex-col items-center justify-center pointer-events-none">
               <div className="w-14 h-14 rounded-2xl bg-[#e8f6ed] text-[#2d7a4f] flex items-center justify-center mb-4 shadow-2xs">
                 {isParsing ? (
-                  <Loader2 className="w-6 h-6 animate-spin text-[#083d34]" />
+                  <Loader2 className="w-6 h-6 animate-spin text-[#1f4847]" />
                 ) : (
                   <FileSpreadsheet className="w-6 h-6" />
                 )}
@@ -464,7 +464,7 @@ export function LeadImportWizard({
                 type="button"
                 onClick={handleProceedToPreview}
                 disabled={isValidating}
-                className="h-10 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
+                className="h-10 px-5 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
               >
                 {isValidating ? (
                   <>
@@ -518,7 +518,7 @@ export function LeadImportWizard({
                     onChange={(e) =>
                       setColumnMapping({ ...columnMapping, [field.key]: e.target.value })
                     }
-                    className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34]"
+                    className="w-full h-10 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847]"
                   >
                     <option value="">— Do not import this field —</option>
                     {fileHeaders.map((header) => (
@@ -565,7 +565,7 @@ export function LeadImportWizard({
                 type="button"
                 onClick={handleExecuteImport}
                 disabled={isImporting || previewResult.validCount === 0}
-                className="h-10 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
+                className="h-10 px-5 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
               >
                 {isImporting ? (
                   <>
@@ -605,9 +605,9 @@ export function LeadImportWizard({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#fdeef0] border border-[#fad5d9]">
-              <div className="text-[11px] text-[#c95965] font-medium">Invalid / Missing Fields</div>
-              <div className="font-serif text-2xl font-semibold text-[#c95965] mt-0.5">
+            <div className="p-4 rounded-2xl bg-[#fdf2f2] border border-[#fbd5d5]">
+              <div className="text-[11px] text-[#9b1c1c] font-medium">Invalid / Missing Fields</div>
+              <div className="font-serif text-2xl font-semibold text-[#9b1c1c] mt-0.5">
                 {previewResult.invalidCount}
               </div>
             </div>
@@ -620,7 +620,7 @@ export function LeadImportWizard({
                 type="checkbox"
                 checked={skipDuplicates}
                 onChange={(e) => setSkipDuplicates(e.target.checked)}
-                className="w-4 h-4 rounded border-[#cbd5d0] text-[#083d34] focus:ring-[#083d34]"
+                className="w-4 h-4 rounded border-[#cbd5d0] text-[#1f4847] focus:ring-[#1f4847]"
               />
               <div>
                 <span className="text-xs font-semibold text-[#182922]">
@@ -638,7 +638,7 @@ export function LeadImportWizard({
                 <select
                   value={selectedAssignee}
                   onChange={(e) => setSelectedAssignee(e.target.value)}
-                  className="h-9 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34]"
+                  className="h-9 px-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
                 >
                   <option value="">Unassigned (Open Pool)</option>
                   {assignableUsers.map((u) => (
@@ -658,7 +658,7 @@ export function LeadImportWizard({
               onClick={() => setPreviewFilter("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 previewFilter === "all"
-                  ? "bg-[#083d34] text-white"
+                  ? "bg-[#1f4847] text-white"
                   : "bg-[#f0f3f1] text-[#708078] hover:text-[#182922]"
               }`}
             >
@@ -694,7 +694,7 @@ export function LeadImportWizard({
                 onClick={() => setPreviewFilter("error")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   previewFilter === "error"
-                    ? "bg-[#c95965] text-white"
+                    ? "bg-[#9b1c1c] text-white"
                     : "bg-[#f0f3f1] text-[#708078] hover:text-[#182922]"
                 }`}
               >
@@ -725,7 +725,7 @@ export function LeadImportWizard({
                     </td>
                     <td className="py-2.5 px-3">
                       {!r.isValid ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#fdeef0] text-[#c95965]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#fdf2f2] text-[#9b1c1c]">
                           <XCircle className="w-3 h-3" /> Error
                         </span>
                       ) : r.isDuplicate ? (
@@ -807,9 +807,9 @@ export function LeadImportWizard({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#fdeef0] border border-[#fad5d9]">
-              <div className="text-xs font-semibold text-[#c95965]">Failed</div>
-              <div className="font-serif text-3xl font-bold text-[#c95965] mt-1">
+            <div className="p-4 rounded-2xl bg-[#fdf2f2] border border-[#fbd5d5]">
+              <div className="text-xs font-semibold text-[#9b1c1c]">Failed</div>
+              <div className="font-serif text-3xl font-bold text-[#9b1c1c] mt-1">
                 {importSummary.failed}
               </div>
             </div>
@@ -819,7 +819,7 @@ export function LeadImportWizard({
             <Link href="/leads">
               <button
                 type="button"
-                className="h-11 px-6 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] text-white text-xs font-semibold transition-colors shadow-2xs cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-[#0f0e0c] hover:bg-[#1f4847] text-[#f5f1e8] text-xs font-semibold transition-colors shadow-2xs cursor-pointer"
               >
                 View Leads Directory
               </button>

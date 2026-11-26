@@ -72,21 +72,21 @@ export default async function ServicesPage() {
 
       {/* 2. Top Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        {/* MRR Card (Featured Pine Green) */}
-        <div className="relative overflow-hidden rounded-[26px] bg-[#062e26] text-white p-6 shadow-[0_12px_30px_rgba(6,46,38,0.15)] flex flex-col justify-between min-h-[140px]">
+        {/* MRR Card (Obsidian & Teal) */}
+        <div className="relative overflow-hidden rounded-[26px] bg-[#0f1413] text-white p-6 shadow-sm border border-[#1a2321] flex flex-col justify-between min-h-[140px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#0e3b32] border border-[#1a4f44] flex items-center justify-center text-[#9ab7b0]">
-              <TrendingUp className="w-5 h-5 text-[#52c41a]" />
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#4a8b87]">
+              <TrendingUp className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#9ab7b0] mt-3">
+            <div className="text-xs font-medium text-[#9ca3af] mt-3">
               Recurring Monthly Revenue (MRR)
             </div>
             <div className="font-serif text-3xl lg:text-4xl font-normal text-white mt-1">
               {formatCurrency(mrrSummary.mrr)}
-              <span className="text-sm font-sans text-[#9ab7b0] font-normal">/mo</span>
+              <span className="text-sm font-sans text-[#9ca3af] font-normal">/mo</span>
             </div>
           </div>
-          <div className="text-xs text-[#9ab7b0] font-medium mt-2">
+          <div className="text-xs text-[#9ca3af] font-medium mt-2">
             From {mrrSummary.activeAgreementsCount} active recurring client contracts
           </div>
         </div>
@@ -100,7 +100,7 @@ export default async function ServicesPage() {
             <div className="text-xs font-medium text-[#505f58] mt-3">
               Available Service Packages
             </div>
-            <div className="font-serif text-3xl lg:text-4xl font-normal text-[#13231c] mt-1">
+            <div className="font-serif text-3xl lg:text-4xl font-normal text-[#0f0e0c] mt-1">
               {catalogueServices.length}
             </div>
           </div>
@@ -109,20 +109,20 @@ export default async function ServicesPage() {
           </div>
         </div>
 
-        {/* Total Upsell Agreements (Blush Pink) */}
-        <div className="rounded-[26px] bg-[#fef1f2] border border-[#fcd9dd] p-6 shadow-2xs flex flex-col justify-between min-h-[140px]">
+        {/* Total Upsell Agreements (Agency Teal Tint) */}
+        <div className="rounded-[26px] bg-[#eef5f4] border border-[#cbe2df] p-6 shadow-2xs flex flex-col justify-between min-h-[140px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#fce2e6] border border-[#f8cad0] flex items-center justify-center text-[#d76a74]">
+            <div className="w-10 h-10 rounded-xl bg-[#dceceb] border border-[#badcd8] flex items-center justify-center text-[#1f4847]">
               <Users className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#4a6360] mt-3">
               Logged Client Upsells
             </div>
-            <div className="font-serif text-3xl lg:text-4xl font-normal text-[#c95965] mt-1">
+            <div className="font-serif text-3xl lg:text-4xl font-normal text-[#0f0e0c] mt-1">
               {customerAgreements.length}
             </div>
           </div>
-          <div className="text-xs text-[#708078] mt-2">
+          <div className="text-xs text-[#1f4847] mt-2 font-medium">
             Offered, sold, and documented client agreements
           </div>
         </div>
@@ -169,7 +169,7 @@ export default async function ServicesPage() {
                 </div>
 
                 <div className="mt-3">
-                  <span className="font-serif text-2xl font-bold text-[#083d34]">
+                  <span className="font-serif text-2xl font-bold text-[#1f4847]">
                     {formatCurrency(service.price)}
                   </span>
                   <span className="text-xs text-[#708078] ml-1 font-medium">
@@ -222,7 +222,7 @@ export default async function ServicesPage() {
                     <td className="py-3.5 pr-4">
                       <Link
                         href={`/customers/${ag.customer.id}`}
-                        className="font-medium text-[#182922] hover:text-[#083d34]"
+                        className="font-medium text-[#182922] hover:text-[#1f4847]"
                       >
                         {ag.customer.companyName}
                       </Link>

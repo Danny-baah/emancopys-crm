@@ -51,8 +51,8 @@ export default async function EditEmployeePage({
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-2xl bg-[#083d34] text-white flex items-center justify-center">
-          <UserCheck className="w-5 h-5 text-[#f5adb2]" />
+        <div className="w-10 h-10 rounded-2xl bg-[#0f1413] text-white border border-[#1a2321] flex items-center justify-center">
+          <UserCheck className="w-5 h-5 text-[#4a8b87]" />
         </div>
         <div>
           <h1 className="font-serif text-2xl lg:text-3xl font-bold text-[#182922]">

@@ -65,7 +65,7 @@ export function SalesFilters({
                 onClick={() => handleFilterChange("status", tab.value)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-[#062e26] text-white shadow-xs"
+                    ? "bg-[#0f0e0c] text-white shadow-xs"
                     : "bg-white text-[#708078] border border-[#ece8e3] hover:border-[#b8dcd0] hover:text-[#182922]"
                 }`}
               >
@@ -79,7 +79,7 @@ export function SalesFilters({
         <div className="flex items-center gap-2.5">
           <Link
             href="/sales/new"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] transition-all shadow-xs shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] transition-all shadow-xs shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Deal</span>
@@ -96,7 +96,7 @@ export function SalesFilters({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search deals by title, company, contact, or service..."
-            className="w-full pl-10 pr-24 py-2.5 rounded-xl border border-[#ece8e3] bg-white text-xs text-[#182922] placeholder:text-[#9ab7b0] focus:outline-none focus:border-[#062e26] shadow-xs"
+            className="w-full pl-10 pr-24 py-2.5 rounded-xl border border-[#ece8e3] bg-white text-xs text-[#182922] placeholder:text-[#9ab7b0] focus:outline-none focus:border-[#1f4847] shadow-xs"
           />
           {searchTerm && (
             <button

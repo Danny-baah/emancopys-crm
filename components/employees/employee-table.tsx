@@ -128,11 +128,11 @@ export function EmployeeTable({
                       href={`/employees/${emp.id}`}
                       className="flex items-center gap-3 group"
                     >
-                      <div className="w-9 h-9 rounded-full bg-[#083d34] text-white font-semibold text-xs flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-[#1f4847] text-white font-semibold text-xs flex items-center justify-center shrink-0">
                         {initials}
                       </div>
                       <div>
-                        <div className="font-semibold text-xs text-[#182922] group-hover:text-[#083d34] transition-colors flex items-center gap-1.5">
+                        <div className="font-semibold text-xs text-[#182922] group-hover:text-[#1f4847] transition-colors flex items-center gap-1.5">
                           <span>{emp.name}</span>
                           {isSelf && (
                             <span className="text-[10px] text-[#8aa9a1] font-normal">
@@ -167,7 +167,7 @@ export function EmployeeTable({
                         <span>Active</span>
                       </Badge>
                     ) : (
-                      <Badge className="bg-[#fef1f2] text-[#c95965] border-[#fad5d9] text-[10px] font-medium gap-1">
+                      <Badge className="bg-[#faf6f0] text-[#786c5e] border-[#ebdccb] text-[10px] font-medium gap-1">
                         <XCircle className="w-3 h-3" />
                         <span>Deactivated</span>
                       </Badge>
@@ -203,7 +203,7 @@ export function EmployeeTable({
                     <div className="flex items-center justify-end gap-2">
                       <Link
                         href={`/employees/${emp.id}`}
-                        className="px-2.5 py-1 rounded-xl text-xs font-medium text-[#083d34] hover:bg-[#e8f6ed] transition-colors"
+                        className="px-2.5 py-1 rounded-xl text-xs font-medium text-[#1f4847] hover:bg-[#e8f6ed] transition-colors"
                       >
                         Performance
                       </Link>

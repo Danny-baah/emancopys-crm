@@ -51,7 +51,7 @@ export default async function EmployeesPage({ searchParams }: EmployeesPageProps
         </div>
 
         <Link href="/employees/new">
-          <Button className="bg-[#083d34] hover:bg-[#062e26] text-white rounded-2xl shadow-xs gap-2">
+          <Button className="bg-[#0f0e0c] hover:bg-[#1f4847] text-[#f5f1e8] rounded-2xl shadow-xs gap-2">
             <UserPlus className="w-4 h-4" />
             <span>Add New Employee</span>
           </Button>
@@ -60,12 +60,12 @@ export default async function EmployeesPage({ searchParams }: EmployeesPageProps
 
       {/* 2. Quick Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="rounded-[26px] bg-[#062e26] text-white p-6 shadow-[0_12px_30px_rgba(6,46,38,0.15)] flex flex-col justify-between min-h-[130px]">
+        <div className="rounded-[26px] bg-[#0f1413] text-white p-6 shadow-sm border border-[#1a2321] flex flex-col justify-between min-h-[130px]">
           <div>
-            <div className="w-9 h-9 rounded-xl bg-[#0e3b32] border border-[#1a4f44] flex items-center justify-center text-[#9ab7b0]">
+            <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#4a8b87]">
               <Users className="w-4 h-4" />
             </div>
-            <div className="text-xs font-medium text-[#9ab7b0] mt-3">
+            <div className="text-xs font-medium text-[#9ca3af] mt-3">
               Total Team Accounts
             </div>
             <div className="font-serif text-2xl lg:text-3xl font-normal text-white mt-1">
@@ -91,26 +91,26 @@ export default async function EmployeesPage({ searchParams }: EmployeesPageProps
           </div>
         </div>
 
-        <div className="rounded-[26px] bg-[#fef1f2] border border-[#fcd9dd] p-6 shadow-2xs flex flex-col justify-between min-h-[130px]">
+        <div className="rounded-[26px] bg-[#faf6f0] border border-[#ebdccb] p-6 shadow-2xs flex flex-col justify-between min-h-[130px]">
           <div>
-            <div className="w-9 h-9 rounded-xl bg-[#fce2e6] border border-[#f8cad0] flex items-center justify-center text-[#d76a74]">
+            <div className="w-9 h-9 rounded-xl bg-[#f5ecdd] border border-[#e8d6be] flex items-center justify-center text-[#96601a]">
               <UserX className="w-4 h-4" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#6b6052] mt-3">
               Deactivated Accounts
             </div>
-            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#c95965] mt-1">
+            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#96601a] mt-1">
               {inactiveCount}
             </div>
           </div>
-          <div className="text-xs text-[#708078] mt-1">
+          <div className="text-xs text-[#786c5e] mt-1">
             Access blocked, historical data preserved
           </div>
         </div>
       </div>
 
       {/* 3. Search Bar */}
-      <div className="bg-white rounded-3xl p-5 border border-[#e8ecea] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl p-5 border border-[#e7e1d5] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
         <form className="relative w-full sm:w-80">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8a9992] pointer-events-none" />
           <input
@@ -118,7 +118,7 @@ export default async function EmployeesPage({ searchParams }: EmployeesPageProps
             name="search"
             defaultValue={search}
             placeholder="Search by employee name or email..."
-            className="w-full h-10 pl-10 pr-4 rounded-full border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+            className="w-full h-10 pl-10 pr-4 rounded-full border border-[#dcd5c7] bg-white text-xs text-[#0f0e0c] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
           />
         </form>
 
@@ -127,8 +127,8 @@ export default async function EmployeesPage({ searchParams }: EmployeesPageProps
             href="/employees"
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
               status === "ALL"
-                ? "bg-[#083d34] text-white shadow-xs"
-                : "bg-[#fbfaf8] text-[#556660] hover:bg-[#f0f3f1] border border-[#e1e6e3]"
+                ? "bg-[#0f0e0c] text-white shadow-xs"
+                : "bg-white text-[#5f6964] hover:bg-[#faf6f0] border border-[#dcd5c7]"
             }`}
           >
             All Accounts
@@ -137,8 +137,8 @@ export default async function EmployeesPage({ searchParams }: EmployeesPageProps
             href="/employees?status=active"
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
               status === "active"
-                ? "bg-[#083d34] text-white shadow-xs"
-                : "bg-[#fbfaf8] text-[#556660] hover:bg-[#f0f3f1] border border-[#e1e6e3]"
+                ? "bg-[#0f0e0c] text-white shadow-xs"
+                : "bg-white text-[#5f6964] hover:bg-[#faf6f0] border border-[#dcd5c7]"
             }`}
           >
             Active Only
@@ -147,8 +147,8 @@ export default async function EmployeesPage({ searchParams }: EmployeesPageProps
             href="/employees?status=inactive"
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
               status === "inactive"
-                ? "bg-[#083d34] text-white shadow-xs"
-                : "bg-[#fbfaf8] text-[#556660] hover:bg-[#f0f3f1] border border-[#e1e6e3]"
+                ? "bg-[#0f0e0c] text-white shadow-xs"
+                : "bg-white text-[#5f6964] hover:bg-[#faf6f0] border border-[#dcd5c7]"
             }`}
           >
             Deactivated

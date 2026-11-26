@@ -33,9 +33,9 @@ export function ProjectWorkspaceClient({
       <button
         type="button"
         onClick={() => setIsModalOpen(true)}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#062e26] text-white text-xs font-semibold hover:bg-[#0b4337] transition-all shadow-xs shrink-0"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f0e0c] text-[#f5f1e8] text-xs font-semibold hover:bg-[#1f4847] transition-all shadow-xs shrink-0 cursor-pointer"
       >
-        <TrendingUp className="w-3.5 h-3.5 text-[#f5adb2]" />
+        <TrendingUp className="w-3.5 h-3.5 text-[#4a8b87]" />
         <span>Update Production Stage</span>
       </button>
 

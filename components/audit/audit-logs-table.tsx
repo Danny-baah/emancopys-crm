@@ -57,7 +57,7 @@ export function AuditLogsTable({
         );
       case AuditAction.DELETE:
         return (
-          <Badge className="bg-[#fef1f2] text-[#c95965] border-[#fad5d9] text-[10px] font-mono">
+          <Badge className="bg-[#fdf2f2] text-[#9b1c1c] border-[#fbd5d5] text-[10px] font-mono">
             DELETE
           </Badge>
         );
@@ -69,7 +69,7 @@ export function AuditLogsTable({
         );
       case AuditAction.PAYMENT_RECORDED:
         return (
-          <Badge className="bg-[#083d34] text-white border-transparent text-[10px] font-mono">
+          <Badge className="bg-[#1f4847] text-white border-transparent text-[10px] font-mono">
             PAYMENT
           </Badge>
         );
@@ -81,7 +81,7 @@ export function AuditLogsTable({
         );
       case AuditAction.DEACTIVATED:
         return (
-          <Badge className="bg-[#fef1f2] text-[#c95965] border-[#fad5d9] text-[10px] font-mono">
+          <Badge className="bg-[#fdf2f2] text-[#9b1c1c] border-[#fbd5d5] text-[10px] font-mono">
             DEACTIVATED
           </Badge>
         );
@@ -114,7 +114,7 @@ export function AuditLogsTable({
 
   function getModuleBadge(entityType: string) {
     return (
-      <span className="font-mono text-[11px] font-semibold text-[#083d34] bg-[#e8f6ed]/60 px-2 py-0.5 rounded-md">
+      <span className="font-mono text-[11px] font-semibold text-[#1f4847] bg-[#e8f6ed]/60 px-2 py-0.5 rounded-md">
         {entityType}
       </span>
     );

@@ -52,7 +52,7 @@ export function SalesStatusModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
       <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-[#ece8e3] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="px-6 py-5 bg-[#062e26] text-white flex items-center justify-between">
+        <div className="px-6 py-5 bg-[#0f0e0c] text-white flex items-center justify-between">
           <div>
             <h3 className="font-serif text-lg font-medium">Update Deal Sales Status</h3>
             <p className="text-xs text-[#9ab7b0] mt-0.5 line-clamp-1">{dealTitle}</p>
@@ -87,7 +87,7 @@ export function SalesStatusModal({
                     onClick={() => setSelectedStatus(status)}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium border text-left transition-all ${
                       isSelected
-                        ? "bg-[#062e26] text-white border-[#062e26] shadow-xs"
+                        ? "bg-[#0f0e0c] text-white border-[#1a2321] shadow-xs"
                         : "bg-[#fbfcfa] text-[#2c4035] border-[#ece8e3] hover:border-[#b8dcd0]"
                     }`}
                   >
@@ -112,7 +112,7 @@ export function SalesStatusModal({
                 value={lostReason}
                 onChange={(e) => setLostReason(e.target.value)}
                 placeholder="e.g. Budget constraints, opted for competitor, no reply..."
-                className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ece8e3] bg-[#fbfcfa] focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ece8e3] bg-[#fbfcfa] focus:outline-none focus:border-[#1f4847]"
               />
             </div>
           )}
@@ -126,7 +126,7 @@ export function SalesStatusModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Add key insights or milestone details..."
-              className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ece8e3] bg-[#fbfcfa] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#ece8e3] bg-[#fbfcfa] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
 
@@ -141,7 +141,7 @@ export function SalesStatusModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2 text-xs font-medium rounded-xl bg-[#062e26] text-white hover:bg-[#0b4337] transition-all flex items-center gap-2 shadow-xs"
+              className="px-5 py-2 text-xs font-medium rounded-xl bg-[#0f0e0c] text-white hover:bg-[#1f4847] transition-all flex items-center gap-2 shadow-xs"
             >
               {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               Update Status

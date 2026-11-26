@@ -99,7 +99,7 @@ export function SaleTasksPanel({ saleId, tasks }: SaleTasksPanelProps) {
         <button
           type="button"
           onClick={() => setShowAddForm(!showAddForm)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] transition-all shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] transition-all shadow-xs"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{showAddForm ? "Cancel" : "Add Task"}</span>
@@ -120,7 +120,7 @@ export function SaleTasksPanel({ saleId, tasks }: SaleTasksPanelProps) {
               type="text"
               {...register("title")}
               placeholder="e.g. Call CEO to finalize brochure specifications"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
             />
             {errors.title && (
               <p className="text-[10px] text-red-500 mt-0.5">{errors.title.message}</p>
@@ -135,7 +135,7 @@ export function SaleTasksPanel({ saleId, tasks }: SaleTasksPanelProps) {
               <input
                 type="date"
                 {...register("dueDate")}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
               />
             </div>
 
@@ -146,7 +146,7 @@ export function SaleTasksPanel({ saleId, tasks }: SaleTasksPanelProps) {
               <input
                 type="date"
                 {...register("reminderDate")}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
               />
             </div>
           </div>
@@ -162,7 +162,7 @@ export function SaleTasksPanel({ saleId, tasks }: SaleTasksPanelProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-1.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] flex items-center gap-1.5 shadow-xs"
+              className="px-4 py-1.5 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] flex items-center gap-1.5 shadow-xs"
             >
               {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               Create Task
@@ -199,7 +199,7 @@ export function SaleTasksPanel({ saleId, tasks }: SaleTasksPanelProps) {
                     type="button"
                     onClick={() => handleToggle(task.id)}
                     disabled={isToggling}
-                    className="mt-0.5 text-[#062e26] hover:text-[#0b4337] transition-colors shrink-0"
+                    className="mt-0.5 text-[#0f0e0c] hover:text-[#0b4337] transition-colors shrink-0"
                   >
                     {isToggling ? (
                       <Loader2 className="w-4 h-4 animate-spin text-[#8aa9a1]" />

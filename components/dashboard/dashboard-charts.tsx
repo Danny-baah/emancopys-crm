@@ -58,8 +58,8 @@ export function ClientGrowthChart() {
           >
             <defs>
               <linearGradient id="growthGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#083d34" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#083d34" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="#1f4847" stopOpacity={0.25} />
+                <stop offset="95%" stopColor="#1f4847" stopOpacity={0.0} />
               </linearGradient>
             </defs>
             <XAxis
@@ -79,7 +79,7 @@ export function ClientGrowthChart() {
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="bg-[#083d34] text-white px-3 py-1.5 rounded-lg text-xs font-medium shadow-md">
+                    <div className="bg-[#0f1413] text-white px-3 py-1.5 rounded-lg text-xs font-medium shadow-md border border-[#1a2321]">
                       {payload[0].value} Clients
                     </div>
                   );
@@ -90,11 +90,11 @@ export function ClientGrowthChart() {
             <Area
               type="monotone"
               dataKey="clients"
-              stroke="#083d34"
+              stroke="#1f4847"
               strokeWidth={2.5}
               fillOpacity={1}
               fill="url(#growthGrad)"
-              activeDot={{ r: 6, fill: "#083d34", stroke: "#fff", strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: "#1f4847", stroke: "#fff", strokeWidth: 2 }}
             />
           </AreaChart>
         </ResponsiveContainer>
@@ -111,9 +111,9 @@ export function ClientOverviewChart({
   const newThisMonth = Math.min(4, activeCount);
 
   const pieData = [
-    { name: "Active", value: activeCount || 24, color: "#083d34" },
-    { name: "Archived", value: archivedCount || 6, color: "#df8d93" },
-    { name: "New (This Month)", value: newThisMonth || 4, color: "#48b387" },
+    { name: "Active", value: activeCount || 24, color: "#1f4847" },
+    { name: "Archived", value: archivedCount || 6, color: "#d2c1af" },
+    { name: "New (This Month)", value: newThisMonth || 4, color: "#4a8b87" },
   ];
 
   return (
@@ -160,7 +160,7 @@ export function ClientOverviewChart({
         <div className="flex-1 w-full space-y-3.5">
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#083d34] shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#1f4847] shrink-0" />
               <span className="text-[#3c4c45] font-medium">Active</span>
             </div>
             <span className="font-semibold text-[#13231c]">{activeCount || 24}</span>
@@ -168,7 +168,7 @@ export function ClientOverviewChart({
 
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#df8d93] shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#d2c1af] shrink-0" />
               <span className="text-[#3c4c45] font-medium">Archived</span>
             </div>
             <span className="font-semibold text-[#13231c]">{archivedCount || 6}</span>
@@ -176,7 +176,7 @@ export function ClientOverviewChart({
 
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#48b387] shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#4a8b87] shrink-0" />
               <span className="text-[#3c4c45] font-medium">New (This Month)</span>
             </div>
             <span className="font-semibold text-[#13231c]">{newThisMonth || 4}</span>

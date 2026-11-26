@@ -30,7 +30,7 @@ export function SaleStatusStepperClient({
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1d634d] hover:text-[#062e26] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1d634d] hover:text-[#0f0e0c] transition-colors cursor-pointer"
         >
           <span>Change Sales Stage</span>
           <ChevronRight className="w-3.5 h-3.5" />

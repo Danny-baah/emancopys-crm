@@ -50,9 +50,9 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
         {order.project ? (
           <Link
             href={`/projects/${order.project.id}`}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#062e26] text-white text-xs font-semibold hover:bg-[#0b4337] transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f0e0c] text-[#f5f1e8] text-xs font-semibold hover:bg-[#1f4847] transition-all shadow-xs"
           >
-            <Briefcase className="w-3.5 h-3.5 text-[#f5adb2]" />
+            <Briefcase className="w-3.5 h-3.5 text-[#4a8b87]" />
             <span>Open Website Project ({order.project.projectNumber})</span>
           </Link>
         ) : (
@@ -64,7 +64,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
           >
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#062e26] text-white text-xs font-semibold hover:bg-[#0b4337] transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f0e0c] text-white text-xs font-semibold hover:bg-[#1f4847] transition-all shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Initialize Website Production Project</span>
@@ -109,7 +109,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
                 name="status"
                 defaultValue={order.status}
                 aria-label="Update Order Status"
-                className="h-8 px-2.5 rounded-lg border border-[#ece8e3] bg-white text-xs font-semibold text-[#182922] focus:outline-none focus:border-[#062e26] cursor-pointer"
+                className="h-8 px-2.5 rounded-lg border border-[#ece8e3] bg-white text-xs font-semibold text-[#182922] focus:outline-none focus:border-[#1f4847] cursor-pointer"
               >
                 {Object.values(OrderStatus).map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -117,7 +117,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               </select>
               <button
                 type="submit"
-                className="h-8 px-3 rounded-lg bg-[#062e26] text-white text-xs font-semibold hover:bg-[#0b4337] transition-colors cursor-pointer"
+                className="h-8 px-3 rounded-lg bg-[#0f0e0c] text-white text-xs font-semibold hover:bg-[#1f4847] transition-colors cursor-pointer"
               >
                 Save
               </button>
@@ -198,7 +198,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               <div className="font-semibold text-xs text-[#182922] mt-1">
                 <Link
                   href={`/quotations/${order.quotation.id}`}
-                  className="hover:underline flex items-center gap-1 text-[#062e26]"
+                  className="hover:underline flex items-center gap-1 text-[#0f0e0c]"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   {order.quotation.quotationNumber}
@@ -215,7 +215,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               <div className="font-semibold text-xs text-[#182922] mt-1">
                 <Link
                   href={`/sales/${order.sale.id}`}
-                  className="hover:underline flex items-center gap-1 text-[#062e26]"
+                  className="hover:underline flex items-center gap-1 text-[#0f0e0c]"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   {order.sale.title}
@@ -229,7 +229,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               <span className="text-[10px] font-bold uppercase text-[#1d634d]">
                 Connected Production Project
               </span>
-              <div className="font-semibold text-xs text-[#062e26] mt-1">
+              <div className="font-semibold text-xs text-[#0f0e0c] mt-1">
                 <Link
                   href={`/projects/${order.project.id}`}
                   className="hover:underline flex items-center gap-1"

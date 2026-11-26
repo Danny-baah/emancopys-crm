@@ -61,7 +61,7 @@ export function ArchiveDialog({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="h-10 px-4 rounded-xl border border-[#fbd8dc] bg-[#fef1f2] text-xs font-semibold text-[#c95965] hover:bg-[#fde8ea] flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="h-10 px-4 rounded-xl border border-[#e7e1d5] bg-white text-xs font-semibold text-[#5f6964] hover:text-[#c93b2b] hover:border-[#f0c2bc] hover:bg-[#fdf4f3] flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Archive className="w-3.5 h-3.5" />
           <span>Archive</span>
@@ -76,7 +76,7 @@ export function ArchiveDialog({
                 className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                   isArchived
                     ? "bg-[#e8f6ed] text-[#2d7a4f]"
-                    : "bg-[#fdeef0] text-[#c95965]"
+                    : "bg-[#fdf4f3] text-[#c93b2b] border border-[#f5d0cc]"
                 }`}
               >
                 {isArchived ? (
@@ -111,8 +111,8 @@ export function ArchiveDialog({
               onClick={handleConfirm}
               className={`h-10 px-5 rounded-xl text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60 ${
                 isArchived
-                  ? "bg-[#083d34] hover:bg-[#0b4b40]"
-                  : "bg-[#c95965] hover:bg-[#b04854]"
+                  ? "bg-[#0f0e0c] hover:bg-[#1f4847]"
+                  : "bg-[#c93b2b] hover:bg-[#b02e1f]"
               }`}
             >
               {isLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}

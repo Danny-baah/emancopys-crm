@@ -47,7 +47,7 @@ export default async function ImportHistoryPage() {
         <Link href="/leads/import">
           <button
             type="button"
-            className="h-11 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer"
+            className="h-11 px-5 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer"
           >
             <Upload className="w-4 h-4 stroke-[2.2]" />
             <span>New Bulk Import</span>
@@ -67,7 +67,7 @@ export default async function ImportHistoryPage() {
               <Link href="/leads/import">
                 <button
                   type="button"
-                  className="h-10 px-4 rounded-xl bg-[#083d34] text-white text-xs font-semibold"
+                  className="h-10 px-4 rounded-xl bg-[#1f4847] text-white text-xs font-semibold"
                 >
                   Start First Import
                 </button>
@@ -119,7 +119,7 @@ export default async function ImportHistoryPage() {
                     {/* User */}
                     <td className="py-4 px-3">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-[#083d34] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
+                        <div className="w-6 h-6 rounded-full bg-[#1f4847] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
                           {b.user.name.slice(0, 2).toUpperCase()}
                         </div>
                         <span className="text-[#3c4c45] font-medium">{b.user.name}</span>
@@ -150,7 +150,7 @@ export default async function ImportHistoryPage() {
                     {/* Failed */}
                     <td className="py-4 pr-6 pl-3 text-center">
                       {b.failedRows > 0 ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#fdeef0] text-[#c95965] border border-[#fad5d9]">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#fdf2f2] text-[#9b1c1c] border border-[#fbd5d5]">
                           <XCircle className="w-3 h-3" />
                           <span>{b.failedRows}</span>
                         </span>

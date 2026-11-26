@@ -72,7 +72,7 @@ export function PaymentsTable({
         );
       case PaymentType.FINAL:
         return (
-          <Badge className="bg-[#fef1f2] text-[#c95965] border-[#fad5d9] text-[10px] font-medium">
+          <Badge className="bg-[#eef5f4] text-[#1f4847] border-[#cbe2df] text-[10px] font-medium">
             Final Balance
           </Badge>
         );
@@ -124,7 +124,7 @@ export function PaymentsTable({
               <tr key={p.id} className="hover:bg-[#fafbfb] transition-colors">
                 <td className="py-4 px-6 font-medium text-[#182922]">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] text-[#083d34] font-semibold">
+                    <span className="font-mono text-[11px] text-[#1f4847] font-semibold">
                       {p.paymentNumber}
                     </span>
                     {p.reference && (
@@ -145,9 +145,9 @@ export function PaymentsTable({
                 <td className="py-4 px-4">
                   <Link
                     href={`/customers/${p.customer.id}`}
-                    className="group flex flex-col hover:text-[#083d34] transition-colors"
+                    className="group flex flex-col hover:text-[#1f4847] transition-colors"
                   >
-                    <span className="font-medium text-[#182922] group-hover:text-[#083d34]">
+                    <span className="font-medium text-[#182922] group-hover:text-[#1f4847]">
                       {p.customer.companyName}
                     </span>
                     <span className="text-[10px] text-[#8a9992]">
@@ -159,7 +159,7 @@ export function PaymentsTable({
                 <td className="py-4 px-4">
                   <Link
                     href={`/orders/${p.order.id}`}
-                    className="inline-flex items-center gap-1 text-[#083d34] hover:underline font-mono text-[11px]"
+                    className="inline-flex items-center gap-1 text-[#1f4847] hover:underline font-mono text-[11px]"
                   >
                     <span>{p.order.orderNumber}</span>
                     <ArrowUpRight className="w-3 h-3" />

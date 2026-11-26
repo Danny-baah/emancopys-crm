@@ -117,7 +117,7 @@ export function LeadForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="h-10 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] active:bg-[#063029] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
+            className="h-10 px-5 rounded-xl bg-[#0f0e0c] hover:bg-[#1f4847] text-[#f5f1e8] text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
           >
             {isSubmitting ? (
               <>
@@ -157,7 +157,7 @@ export function LeadForm({
               placeholder="e.g. Graphic Communications Group"
               {...register("companyName")}
               disabled={isSubmitting}
-              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
             />
             {errors.companyName && (
               <p className="text-[11px] text-red-600 font-medium">{errors.companyName.message}</p>
@@ -173,7 +173,7 @@ export function LeadForm({
               placeholder="e.g. Publishing, Education, Healthcare"
               {...register("industry")}
               disabled={isSubmitting}
-              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
             />
             {errors.industry && (
               <p className="text-[11px] text-red-600 font-medium">{errors.industry.message}</p>
@@ -191,7 +191,7 @@ export function LeadForm({
                 placeholder="e.g. Kumasi, Ghana"
                 {...register("location")}
                 disabled={isSubmitting}
-                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
             </div>
             {errors.location && (
@@ -210,7 +210,7 @@ export function LeadForm({
                 placeholder="e.g. Website, Referral, Cold Outreach, Trade Show"
                 {...register("source")}
                 disabled={isSubmitting}
-                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
             </div>
           </div>
@@ -219,7 +219,7 @@ export function LeadForm({
         {/* Contact Person Details */}
         <div className="bg-white rounded-[24px] p-6 lg:p-7 border border-[#e8ecea] shadow-[0_10px_30px_rgba(0,0,0,0.02)] space-y-4">
           <div className="flex items-center gap-2.5 pb-2 border-b border-[#f0f3f1]">
-            <div className="w-8 h-8 rounded-lg bg-[#fdeef0] text-[#c95965] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#eef5f4] text-[#1f4847] border border-[#d0e4e2] flex items-center justify-center">
               <User className="w-4 h-4" />
             </div>
             <div>
@@ -241,7 +241,7 @@ export function LeadForm({
               placeholder="e.g. Yaw Osei"
               {...register("contactPerson")}
               disabled={isSubmitting}
-              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
             />
             {errors.contactPerson && (
               <p className="text-[11px] text-red-600 font-medium">{errors.contactPerson.message}</p>
@@ -259,7 +259,7 @@ export function LeadForm({
                 placeholder="e.g. Procurement Director, Operations Manager"
                 {...register("jobTitle")}
                 disabled={isSubmitting}
-                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
             </div>
           </div>
@@ -276,7 +276,7 @@ export function LeadForm({
                 placeholder="yaw@example.com"
                 {...register("email")}
                 disabled={isSubmitting}
-                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
             </div>
             {errors.email && (
@@ -295,7 +295,7 @@ export function LeadForm({
                 placeholder="e.g. +233 20 445 6789"
                 {...register("phone")}
                 disabled={isSubmitting}
-                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
             </div>
             {errors.phone && (
@@ -330,7 +330,7 @@ export function LeadForm({
               id="status"
               {...register("status")}
               disabled={isSubmitting}
-              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
             >
               {ORDERED_SALES_STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -353,7 +353,7 @@ export function LeadForm({
                 placeholder="e.g. 5000"
                 {...register("estimatedValue", { valueAsNumber: true })}
                 disabled={isSubmitting}
-                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               />
             </div>
             {errors.estimatedValue && (
@@ -370,7 +370,7 @@ export function LeadForm({
                 id="assignedToId"
                 {...register("assignedToId")}
                 disabled={isSubmitting}
-                className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
               >
                 <option value="">Unassigned (Open Lead Pool)</option>
                 {users.map((u) => (
@@ -404,7 +404,7 @@ export function LeadForm({
               placeholder="Record preliminary requirements, initial interest, procurement schedule, or special customer conditions..."
               {...register("notes")}
               disabled={isSubmitting}
-              className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+              className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
             />
           </div>
         </div>

@@ -107,43 +107,13 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
 
       {/* 2. Top Stats Cards (4 Distinct Visual Styles) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Card 1: Total Leads (Featured Pine Green with Leaf Illustration) */}
-        <div className="relative overflow-hidden rounded-[26px] bg-[#062e26] text-white p-6 shadow-[0_12px_30px_rgba(6,46,38,0.15)] flex flex-col justify-between min-h-[160px]">
-          {/* Leaf artwork in bottom-right corner */}
-          <div className="absolute -bottom-2 -right-2 w-32 h-32 pointer-events-none opacity-80">
-            <svg viewBox="0 0 150 150" fill="none" className="w-full h-full">
-              <defs>
-                <linearGradient id="leadCardLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#f5adb2" />
-                  <stop offset="100%" stopColor="#c86e75" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M130 150 C110 110 90 70 80 30"
-                stroke="#c86e75"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M80 30 C70 5 80 -15 90 -20 C95 10 90 25 80 30 Z"
-                fill="url(#leadCardLeaf)"
-              />
-              <path
-                d="M85 55 C55 35 35 45 25 60 C40 80 65 80 85 55 Z"
-                fill="url(#leadCardLeaf)"
-              />
-              <path
-                d="M90 85 C120 65 145 75 155 90 C140 110 115 105 90 85 Z"
-                fill="url(#leadCardLeaf)"
-              />
-            </svg>
-          </div>
-
+        {/* Card 1: Total Leads (Obsidian & Teal) */}
+        <div className="relative overflow-hidden rounded-[26px] bg-[#0f1413] text-white p-6 shadow-sm border border-[#1a2321] flex flex-col justify-between min-h-[160px]">
           <div className="relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-[#0e3b32] border border-[#1a4f44] flex items-center justify-center text-[#9ab7b0]">
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#4a8b87]">
               <Users className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#9ab7b0] mt-3">
+            <div className="text-xs font-medium text-[#9ca3af] mt-3">
               Total Pipeline Leads
             </div>
             <div className="font-serif text-3xl lg:text-4xl font-normal text-white mt-1">
@@ -151,26 +121,26 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
             </div>
           </div>
 
-          <div className="relative z-10 text-xs text-[#52c41a] font-medium flex items-center gap-1 mt-3">
+          <div className="relative z-10 text-xs text-[#4a8b87] font-medium flex items-center gap-1 mt-3">
             <ArrowUpRight className="w-3.5 h-3.5" />
             <span>Active opportunity pool</span>
           </div>
         </div>
 
-        {/* Card 2: Active Pipeline Value (Pastel Blush Pink) */}
-        <div className="rounded-[26px] bg-[#fef1f2] border border-[#fcd9dd] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
+        {/* Card 2: Active Pipeline Value (Agency Teal Tint) */}
+        <div className="rounded-[26px] bg-[#eef5f4] border border-[#cbe2df] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#fce2e6] border border-[#f8cad0] flex items-center justify-center text-[#d76a74]">
+            <div className="w-10 h-10 rounded-xl bg-[#dceceb] border border-[#badcd8] flex items-center justify-center text-[#1f4847]">
               <DollarSign className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#4a6360] mt-3">
               Pipeline Value
             </div>
-            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#13231c] mt-1">
+            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#0f0e0c] mt-1">
               {formatCurrency(totalPipelineValue)}
             </div>
           </div>
-          <div className="text-xs text-[#2e7d32] font-medium flex items-center gap-1 mt-3">
+          <div className="text-xs text-[#1f4847] font-medium flex items-center gap-1 mt-3">
             <ArrowUpRight className="w-3.5 h-3.5" />
             <span>{qualifiedCount + proposalCount} in active proposals</span>
           </div>
@@ -185,7 +155,7 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
             <div className="text-xs font-medium text-[#505f58] mt-3">
               New Opportunities
             </div>
-            <div className="font-serif text-3xl lg:text-4xl font-normal text-[#13231c] mt-1">
+            <div className="font-serif text-3xl lg:text-4xl font-normal text-[#0f0e0c] mt-1">
               {newCount}
             </div>
           </div>
@@ -194,8 +164,8 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
           </div>
         </div>
 
-        {/* Card 4: Converted Clients (Pastel Warm Cream) */}
-        <div className="rounded-[26px] bg-[#fbf5ee] border border-[#faecd8] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
+        {/* Card 4: Converted Clients (Warm Sand) */}
+        <div className="rounded-[26px] bg-[#faf6f0] border border-[#ebdccb] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
           <div>
             <div className="w-10 h-10 rounded-xl bg-[#f9ebd7] border border-[#f5dfbf] flex items-center justify-center text-[#ba7528]">
               <TrendingUp className="w-5 h-5" />

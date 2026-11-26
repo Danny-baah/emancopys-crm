@@ -228,21 +228,23 @@ export function CustomerFilters({
       {/* 1. Tabs & Add Customer Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-white border border-[#e8ecea] rounded-2xl w-fit shadow-2xs">
+        <div className="flex items-center gap-1.5 p-1 bg-white border border-[#e7e1d5] rounded-2xl w-fit shadow-2xs">
           <button
             type="button"
             onClick={() => handleTabChange("all")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${currentTab === "all"
-                ? "bg-[#fdeef0] text-[#c95965] shadow-2xs"
-                : "text-[#556660] hover:text-[#182922]"
-              }`}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              currentTab === "all"
+                ? "bg-[#0f0e0c] text-white shadow-2xs"
+                : "text-[#5f6964] hover:text-[#0f0e0c]"
+            }`}
           >
             <span>All Customers</span>
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${currentTab === "all"
-                  ? "bg-[#fad5d9] text-[#c95965]"
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                currentTab === "all"
+                  ? "bg-white/20 text-white"
                   : "bg-[#f0f3f1] text-[#708078]"
-                }`}
+              }`}
             >
               {counts.all}
             </span>
@@ -251,17 +253,19 @@ export function CustomerFilters({
           <button
             type="button"
             onClick={() => handleTabChange("active")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${currentTab === "active"
-                ? "bg-[#fdeef0] text-[#c95965] shadow-2xs"
-                : "text-[#556660] hover:text-[#182922]"
-              }`}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              currentTab === "active"
+                ? "bg-[#0f0e0c] text-white shadow-2xs"
+                : "text-[#5f6964] hover:text-[#0f0e0c]"
+            }`}
           >
             <span>Active</span>
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${currentTab === "active"
-                  ? "bg-[#fad5d9] text-[#c95965]"
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                currentTab === "active"
+                  ? "bg-white/20 text-white"
                   : "bg-[#f0f3f1] text-[#708078]"
-                }`}
+              }`}
             >
               {counts.active}
             </span>
@@ -270,17 +274,19 @@ export function CustomerFilters({
           <button
             type="button"
             onClick={() => handleTabChange("archived")}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${currentTab === "archived"
-                ? "bg-[#fdeef0] text-[#c95965] shadow-2xs"
-                : "text-[#556660] hover:text-[#182922]"
-              }`}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              currentTab === "archived"
+                ? "bg-[#0f0e0c] text-white shadow-2xs"
+                : "text-[#5f6964] hover:text-[#0f0e0c]"
+            }`}
           >
             <span>Archived</span>
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${currentTab === "archived"
-                  ? "bg-[#fad5d9] text-[#c95965]"
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                currentTab === "archived"
+                  ? "bg-white/20 text-white"
                   : "bg-[#f0f3f1] text-[#708078]"
-                }`}
+              }`}
             >
               {counts.archived}
             </span>
@@ -294,7 +300,7 @@ export function CustomerFilters({
             <button
               type="button"
               onClick={() => setExportOpen(!exportOpen)}
-              className="h-11 px-4 rounded-xl border border-[#e1e6e3] bg-white text-xs font-semibold text-[#182922] hover:border-[#cbd5d0] flex items-center gap-2 transition-colors shadow-2xs cursor-pointer"
+              className="h-11 px-4 rounded-xl border border-[#dcd5c7] bg-white text-xs font-semibold text-[#0f0e0c] hover:border-[#1f4847] flex items-center gap-2 transition-colors shadow-2xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#708078]" />
               <span>Export</span>
@@ -307,11 +313,11 @@ export function CustomerFilters({
                   className="fixed inset-0 z-30"
                   onClick={() => setExportOpen(false)}
                 />
-                <div className="absolute right-0 mt-1 w-44 rounded-xl bg-white border border-[#e1e6e3] shadow-lg p-1.5 z-40 animate-in fade-in zoom-in-95 text-left">
+                <div className="absolute right-0 mt-1 w-44 rounded-xl bg-white border border-[#dcd5c7] shadow-lg p-1.5 z-40 animate-in fade-in zoom-in-95 text-left">
                   <button
                     type="button"
                     onClick={() => handleExport("xlsx")}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#182922] hover:bg-[#f5f8f6] transition-colors cursor-pointer"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#0f0e0c] hover:bg-[#faf6f0] transition-colors cursor-pointer"
                   >
                     <FileSpreadsheet className="w-4 h-4 text-[#2d7a4f]" />
                     <span>Excel (.xlsx)</span>
@@ -319,7 +325,7 @@ export function CustomerFilters({
                   <button
                     type="button"
                     onClick={() => handleExport("csv")}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#182922] hover:bg-[#f5f8f6] transition-colors cursor-pointer"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#0f0e0c] hover:bg-[#faf6f0] transition-colors cursor-pointer"
                   >
                     <FileSpreadsheet className="w-4 h-4 text-[#6d51c7]" />
                     <span>CSV (.csv)</span>
@@ -332,7 +338,7 @@ export function CustomerFilters({
           <Link href="/customers/new">
             <button
               type="button"
-              className="h-11 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] active:bg-[#063029] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer"
+              className="h-11 px-5 rounded-xl bg-[#0f0e0c] hover:bg-[#1f4847] text-[#f5f1e8] text-xs font-semibold flex items-center gap-2 transition-colors shadow-2xs cursor-pointer"
             >
               <Plus className="w-4 h-4 stroke-[2.2]" />
               <span>Add Customer</span>
@@ -349,11 +355,11 @@ export function CustomerFilters({
             type="button"
             onClick={() => applySearch(searchTerm)}
             title="Execute search"
-            className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-[#8a9992] hover:text-[#083d34] rounded-md transition-colors cursor-pointer focus:outline-none"
+            className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-[#8a9992] hover:text-[#1f4847] rounded-md transition-colors cursor-pointer focus:outline-none"
             aria-label="Search"
           >
             {isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin text-[#083d34]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#1f4847]" />
             ) : (
               <Search className="w-4 h-4" />
             )}
@@ -365,7 +371,7 @@ export function CustomerFilters({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="w-full h-11 pl-10 pr-24 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all shadow-2xs"
+            className="w-full h-11 pl-10 pr-24 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all shadow-2xs"
           />
 
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
@@ -403,7 +409,7 @@ export function CustomerFilters({
                 setSortOpen(false);
               }}
               className={`h-11 px-3.5 rounded-xl border bg-white text-xs text-[#182922] font-medium flex items-center gap-2 transition-colors shadow-2xs cursor-pointer ${currentIndustry
-                  ? "border-[#083d34] bg-[#f5f8f6] font-semibold text-[#083d34]"
+                  ? "border-[#1f4847] bg-[#f5f8f6] font-semibold text-[#1f4847]"
                   : "border-[#e1e6e3] hover:border-[#cbd5d0]"
                 }`}
             >
@@ -425,7 +431,7 @@ export function CustomerFilters({
                     className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#182922] hover:bg-[#f5f8f6] transition-colors cursor-pointer"
                   >
                     <span>All Industries</span>
-                    {!currentIndustry && <Check className="w-3.5 h-3.5 text-[#083d34]" />}
+                    {!currentIndustry && <Check className="w-3.5 h-3.5 text-[#1f4847]" />}
                   </button>
                   {industries.map((ind) => (
                     <button
@@ -436,7 +442,7 @@ export function CustomerFilters({
                     >
                       <span className="truncate">{ind}</span>
                       {currentIndustry.toLowerCase() === ind.toLowerCase() && (
-                        <Check className="w-3.5 h-3.5 text-[#083d34]" />
+                        <Check className="w-3.5 h-3.5 text-[#1f4847]" />
                       )}
                     </button>
                   ))}
@@ -455,7 +461,7 @@ export function CustomerFilters({
                 setSortOpen(false);
               }}
               className={`h-11 px-3.5 rounded-xl border bg-white text-xs text-[#182922] font-medium flex items-center gap-2 transition-colors shadow-2xs cursor-pointer ${currentAssignedToId
-                  ? "border-[#083d34] bg-[#f5f8f6] font-semibold text-[#083d34]"
+                  ? "border-[#1f4847] bg-[#f5f8f6] font-semibold text-[#1f4847]"
                   : "border-[#e1e6e3] hover:border-[#cbd5d0]"
                 }`}
             >
@@ -477,7 +483,7 @@ export function CustomerFilters({
                     className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#182922] hover:bg-[#f5f8f6] transition-colors cursor-pointer"
                   >
                     <span>All Team Members</span>
-                    {!currentAssignedToId && <Check className="w-3.5 h-3.5 text-[#083d34]" />}
+                    {!currentAssignedToId && <Check className="w-3.5 h-3.5 text-[#1f4847]" />}
                   </button>
                   {teamMembers.map((member) => (
                     <button
@@ -488,7 +494,7 @@ export function CustomerFilters({
                     >
                       <span className="truncate">{member.name || member.email}</span>
                       {currentAssignedToId === member.id && (
-                        <Check className="w-3.5 h-3.5 text-[#083d34]" />
+                        <Check className="w-3.5 h-3.5 text-[#1f4847]" />
                       )}
                     </button>
                   ))}
@@ -531,7 +537,7 @@ export function CustomerFilters({
                         className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#182922] hover:bg-[#f5f8f6] transition-colors cursor-pointer"
                       >
                         <span>{opt.label}</span>
-                        {isSelected && <Check className="w-3.5 h-3.5 text-[#083d34]" />}
+                        {isSelected && <Check className="w-3.5 h-3.5 text-[#1f4847]" />}
                       </button>
                     );
                   })}
@@ -545,7 +551,7 @@ export function CustomerFilters({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="h-11 px-3 rounded-xl border border-[#fad5d9] bg-[#fdeef0] text-[#c95965] hover:bg-[#fcd9dd] text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+              className="h-11 px-3 rounded-xl border border-[#dcd5c7] bg-[#faf6f0] text-[#786c5e] hover:bg-[#f3ede3] hover:text-[#0f0e0c] text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
               title="Reset search and filters"
             >
               <RotateCcw className="w-3.5 h-3.5" />

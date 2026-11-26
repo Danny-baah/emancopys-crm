@@ -75,7 +75,7 @@ export default async function QuotationsPage({ searchParams }: QuotationsPagePro
 
         <Link
           href="/quotations/new"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] transition-all shadow-xs shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0f0e0c] text-[#f5f1e8] text-xs font-medium hover:bg-[#1f4847] transition-all shadow-xs shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Quotation</span>
@@ -84,59 +84,59 @@ export default async function QuotationsPage({ searchParams }: QuotationsPagePro
 
       {/* 4 Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-[#062e26] text-white shadow-xs">
+        <div className="p-5 rounded-2xl bg-[#0f1413] text-white border border-[#1a2321] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#9ab7b0]">Total Quotations</span>
-            <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#f5adb2]">
+            <span className="text-xs font-medium text-[#9ca3af]">Total Quotations</span>
+            <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#4a8b87]">
               <FileText className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
             <div className="font-serif text-3xl font-bold">{totalCount}</div>
-            <div className="text-[11px] text-[#8aa9a1] mt-1">Issued commercial offers</div>
+            <div className="text-[11px] text-[#9ca3af] mt-1">Issued commercial offers</div>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#eff6ff] border border-[#bfdbfe] shadow-xs">
+        <div className="p-5 rounded-2xl bg-[#eef5f4] border border-[#cbe2df] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#1d4ed8]">Total Quoted Value</span>
-            <div className="w-8 h-8 rounded-xl bg-[#dbeafe] flex items-center justify-center text-[#1d4ed8]">
+            <span className="text-xs font-semibold text-[#1f4847]">Total Quoted Value</span>
+            <div className="w-8 h-8 rounded-xl bg-[#dceceb] flex items-center justify-center text-[#1f4847]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="font-serif text-2xl font-bold text-[#182922]">
+            <div className="font-serif text-2xl font-bold text-[#0f0e0c]">
               GHS {totalQuotedValue.toLocaleString()}
             </div>
-            <div className="text-[11px] text-[#708078] mt-1">Across all issued proposals</div>
+            <div className="text-[11px] text-[#5f706b] mt-1">Across all issued proposals</div>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#e6f4ea] border border-[#b7e1cd] shadow-xs">
+        <div className="p-5 rounded-2xl bg-[#f0f7f3] border border-[#d6ebd9] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#137333]">Accepted Quotes</span>
-            <div className="w-8 h-8 rounded-xl bg-[#cbf0d8] flex items-center justify-center text-[#137333]">
+            <span className="text-xs font-semibold text-[#2d7a4f]">Accepted Quotes</span>
+            <div className="w-8 h-8 rounded-xl bg-[#e0f1e7] flex items-center justify-center text-[#2d7a4f]">
               <CheckCircle className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="font-serif text-3xl font-bold text-[#182922]">
+            <div className="font-serif text-3xl font-bold text-[#0f0e0c]">
               {acceptedCount}
             </div>
-            <div className="text-[11px] text-[#708078] mt-1">Ready for order creation</div>
+            <div className="text-[11px] text-[#556660] mt-1">Ready for order creation</div>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#fff7ed] border border-[#ffedd5] shadow-xs">
+        <div className="p-5 rounded-2xl bg-[#faf6f0] border border-[#ebdccb] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#c2410c]">Awaiting Response</span>
-            <div className="w-8 h-8 rounded-xl bg-[#ffedd5] flex items-center justify-center text-[#c2410c]">
+            <span className="text-xs font-semibold text-[#96601a]">Awaiting Response</span>
+            <div className="w-8 h-8 rounded-xl bg-[#f5ecdd] flex items-center justify-center text-[#96601a]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <div className="font-serif text-3xl font-bold text-[#182922]">{sentCount}</div>
-            <div className="text-[11px] text-[#708078] mt-1">Sent to customers</div>
+            <div className="font-serif text-3xl font-bold text-[#0f0e0c]">{sentCount}</div>
+            <div className="text-[11px] text-[#786c5e] mt-1">Sent to customers</div>
           </div>
         </div>
       </div>

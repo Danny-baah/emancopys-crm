@@ -145,7 +145,7 @@ export function QuotationForm({
             </label>
             <select
               {...register("customerId")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               <option value="">-- Select Customer Account --</option>
               {customers.map((c) => (
@@ -168,7 +168,7 @@ export function QuotationForm({
             <select
               value={selectedSaleId || ""}
               onChange={(e) => handleSaleChange(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               <option value="">-- None (Standalone Quote) --</option>
               {sales.map((s) => (
@@ -188,7 +188,7 @@ export function QuotationForm({
             type="text"
             {...register("serviceSold")}
             placeholder="e.g. Website Redesign, Custom E-Commerce & Corporate Print Collateral"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
           />
           {errors.serviceSold && (
             <p className="text-[11px] text-red-500 mt-1">
@@ -207,7 +207,7 @@ export function QuotationForm({
               step="any"
               {...register("quotationPrice", { valueAsNumber: true })}
               placeholder="e.g. 15000"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
             {errors.quotationPrice && (
               <p className="text-[11px] text-red-500 mt-1">
@@ -223,7 +223,7 @@ export function QuotationForm({
             <input
               type="date"
               {...register("quotationDate")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
 
@@ -234,7 +234,7 @@ export function QuotationForm({
             <input
               type="date"
               {...register("validUntil")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
         </div>
@@ -247,7 +247,7 @@ export function QuotationForm({
               </label>
               <select
                 {...register("responsibleEmployeeId")}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
               >
                 <option value="">-- Select Team Member --</option>
                 {employees.map((emp) => (
@@ -274,7 +274,7 @@ export function QuotationForm({
             </label>
             <select
               {...register("status")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               <option value={QuotationStatus.DRAFT}>Draft (Internal Review)</option>
               <option value={QuotationStatus.SENT}>Sent to Customer</option>
@@ -292,7 +292,7 @@ export function QuotationForm({
           <textarea
             rows={3}
             {...register("notes")}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
           />
         </div>
       </div>
@@ -310,7 +310,7 @@ export function QuotationForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] transition-all shadow-xs"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] transition-all shadow-xs"
         >
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           <span>Generate Quotation</span>

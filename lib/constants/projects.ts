@@ -135,9 +135,9 @@ export const PROJECT_STATUS_CONFIG: Record<
   [ProjectStatus.PROJECT_COMPLETED]: {
     label: "Project Completed",
     step: 14,
-    bg: "bg-[#062e26]",
+    bg: "bg-[#1f4847]",
     text: "text-white",
-    border: "border-[#062e26]",
+    border: "border-[#1f4847]",
     category: "COMPLETE",
   },
 };

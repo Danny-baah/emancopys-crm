@@ -115,7 +115,7 @@ export function SaleCommunicationsPanel({
         <button
           type="button"
           onClick={() => setShowLogForm(!showLogForm)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] transition-all shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] transition-all shadow-xs"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{showLogForm ? "Cancel" : "Log Conversation"}</span>
@@ -145,7 +145,7 @@ export function SaleCommunicationsPanel({
               </label>
               <select
                 {...register("activityType")}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
               >
                 <option value={ActivityType.CALL}>Phone Call</option>
                 <option value={ActivityType.MEETING}>Client Meeting</option>
@@ -163,7 +163,7 @@ export function SaleCommunicationsPanel({
                 type="text"
                 {...register("subject")}
                 placeholder="e.g. Scope Discussion with Procurement Manager"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
               />
               {errors.subject && (
                 <p className="text-[10px] text-red-500 mt-0.5">
@@ -181,7 +181,7 @@ export function SaleCommunicationsPanel({
               rows={3}
               {...register("notes")}
               placeholder="Record dialogue summary, questions asked, and client comments..."
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
             />
             {errors.notes && (
               <p className="text-[10px] text-red-500 mt-0.5">{errors.notes.message}</p>
@@ -197,7 +197,7 @@ export function SaleCommunicationsPanel({
                 type="text"
                 {...register("customerInterests")}
                 placeholder="e.g. Fast mobile design, custom print folders"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
               />
             </div>
 
@@ -209,7 +209,7 @@ export function SaleCommunicationsPanel({
                 type="text"
                 {...register("customerObjections")}
                 placeholder="e.g. Delivery timeline, budget sign-off"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
               />
             </div>
           </div>
@@ -221,7 +221,7 @@ export function SaleCommunicationsPanel({
             <input
               type="date"
               {...register("nextFollowUpDate")}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-[#ece8e3] bg-white focus:outline-none focus:border-[#1f4847]"
             />
           </div>
 
@@ -236,7 +236,7 @@ export function SaleCommunicationsPanel({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-1.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] flex items-center gap-1.5 shadow-xs"
+              className="px-4 py-1.5 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] flex items-center gap-1.5 shadow-xs"
             >
               {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               Save Note

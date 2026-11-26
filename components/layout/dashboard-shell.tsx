@@ -37,7 +37,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   }, [mobileMenuOpen]);
 
   return (
-    <div className="flex min-h-screen bg-[#fbf8f5] text-[#13231c] selection:bg-[#f7c2c7]">
+    <div className="flex min-h-screen bg-[#f5f1e8] text-[#0f0e0c] selection:bg-[#d0e4e2] selection:text-[#0f0e0c]">
       {/* Desktop Sticky/Fixed Sidebar */}
       <Sidebar className="hidden md:flex" />
 

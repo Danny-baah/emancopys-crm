@@ -123,7 +123,7 @@ export default async function SaleDetailPage({ params }: SaleDetailPageProps) {
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all shadow-xs ${
               isWon
                 ? "bg-[#137333] text-white hover:bg-[#0e5a27]"
-                : "bg-[#062e26] text-white hover:bg-[#0b4337]"
+                : "bg-[#0f0e0c] text-white hover:bg-[#1f4847]"
             }`}
           >
             <ShoppingBag className="w-3.5 h-3.5" />
@@ -239,7 +239,7 @@ export default async function SaleDetailPage({ params }: SaleDetailPageProps) {
                       className="p-3 rounded-xl border border-[#ece8e3] hover:border-[#b8dcd0] transition-colors flex items-center justify-between block group"
                     >
                       <div>
-                        <div className="font-semibold text-xs text-[#182922] group-hover:text-[#062e26]">
+                        <div className="font-semibold text-xs text-[#182922] group-hover:text-[#0f0e0c]">
                           {q.quotationNumber}
                         </div>
                         <div className="text-[11px] text-[#708078]">
@@ -279,7 +279,7 @@ export default async function SaleDetailPage({ params }: SaleDetailPageProps) {
                       className="p-3 rounded-xl border border-[#ece8e3] hover:border-[#b8dcd0] transition-colors flex items-center justify-between block group bg-[#fbfcfa]"
                     >
                       <div>
-                        <div className="font-semibold text-xs text-[#182922] group-hover:text-[#062e26]">
+                        <div className="font-semibold text-xs text-[#182922] group-hover:text-[#0f0e0c]">
                           {o.orderNumber}
                         </div>
                         <div className="text-[11px] text-[#708078]">
@@ -289,7 +289,7 @@ export default async function SaleDetailPage({ params }: SaleDetailPageProps) {
                       </div>
                       <div className="flex items-center gap-1.5">
                         {o.project && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#062e26] text-white font-medium">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#0f0e0c] text-white font-medium">
                             Project Active
                           </span>
                         )}

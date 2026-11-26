@@ -61,7 +61,7 @@ export function ProjectsFilters({
                 onClick={() => handleFilterChange("stageFilter", tab.value)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-[#062e26] text-white shadow-xs"
+                    ? "bg-[#0f0e0c] text-white shadow-xs"
                     : "bg-white text-[#708078] border border-[#ece8e3] hover:border-[#b8dcd0] hover:text-[#182922]"
                 }`}
               >
@@ -81,7 +81,7 @@ export function ProjectsFilters({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search projects by ID, title, customer, or scope..."
-            className="w-full pl-10 pr-24 py-2.5 rounded-xl border border-[#ece8e3] bg-white text-xs text-[#182922] placeholder:text-[#9ab7b0] focus:outline-none focus:border-[#062e26] shadow-xs"
+            className="w-full pl-10 pr-24 py-2.5 rounded-xl border border-[#ece8e3] bg-white text-xs text-[#182922] placeholder:text-[#9ab7b0] focus:outline-none focus:border-[#1f4847] shadow-xs"
           />
           {searchTerm && (
             <button

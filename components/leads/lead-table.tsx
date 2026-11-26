@@ -166,7 +166,7 @@ export function LeadTable({
   function getAvatarColor(name: string) {
     const colors = [
       "bg-[#fdeee9] text-[#c76545]",
-      "bg-[#fdeef0] text-[#c95965]",
+      "bg-[#eef5f4] text-[#1f4847]",
       "bg-[#e8f6ed] text-[#2d7a4f]",
       "bg-[#eef7f3] text-[#34785c]",
       "bg-[#f1edfb] text-[#6d51c7]",
@@ -205,7 +205,7 @@ export function LeadTable({
                         leads.length > 0
                       }
                       onChange={toggleSelectAll}
-                      className="w-4 h-4 rounded border-[#cbd5d0] text-[#083d34] focus:ring-[#083d34] cursor-pointer"
+                      className="w-4 h-4 rounded border-[#cbd5d0] text-[#1f4847] focus:ring-[#1f4847] cursor-pointer"
                     />
                   </th>
                   <th className="py-3.5 px-3 font-semibold">Lead / Organization</th>
@@ -243,7 +243,7 @@ export function LeadTable({
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectRow(l.id)}
-                          className="w-4 h-4 rounded border-[#cbd5d0] text-[#083d34] focus:ring-[#083d34] cursor-pointer"
+                          className="w-4 h-4 rounded border-[#cbd5d0] text-[#1f4847] focus:ring-[#1f4847] cursor-pointer"
                         />
                       </td>
 
@@ -259,7 +259,7 @@ export function LeadTable({
                             {initials}
                           </div>
                           <div>
-                            <div className="font-semibold text-xs text-[#182922] group-hover:text-[#083d34] transition-colors">
+                            <div className="font-semibold text-xs text-[#182922] group-hover:text-[#1f4847] transition-colors">
                               {l.companyName}
                             </div>
                             <div className="text-[11px] text-[#708078] flex items-center gap-1 mt-0.5">
@@ -312,7 +312,7 @@ export function LeadTable({
                           {l.phone ? (
                             <a
                               href={`tel:${l.phone}`}
-                              className="flex items-center gap-1.5 text-[#3c4c45] hover:text-[#083d34] transition-colors"
+                              className="flex items-center gap-1.5 text-[#3c4c45] hover:text-[#1f4847] transition-colors"
                             >
                               <Phone className="w-3 h-3 text-[#8a9992]" />
                               <span>{l.phone}</span>
@@ -323,7 +323,7 @@ export function LeadTable({
                           {l.email && (
                             <a
                               href={`mailto:${l.email}`}
-                              className="flex items-center gap-1.5 text-[#708078] hover:text-[#083d34] transition-colors text-[11px]"
+                              className="flex items-center gap-1.5 text-[#708078] hover:text-[#1f4847] transition-colors text-[11px]"
                             >
                               <Mail className="w-3 h-3 text-[#8a9992]" />
                               <span className="truncate max-w-[140px]">{l.email}</span>
@@ -340,7 +340,7 @@ export function LeadTable({
                       {/* Assigned To */}
                       <td className="py-4 px-3">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-[#083d34] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
+                          <div className="w-6 h-6 rounded-full bg-[#1f4847] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
                             {l.assignedTo?.name
                               ? l.assignedTo.name.slice(0, 2).toUpperCase()
                               : "EC"}
@@ -463,7 +463,7 @@ export function LeadTable({
                   onClick={() => goToPage(p)}
                   className={`w-8 h-8 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#083d34] text-white shadow-2xs"
+                      ? "bg-[#1f4847] text-white shadow-2xs"
                       : "border border-[#e1e6e3] bg-white text-[#556660] hover:border-[#cbd5d0]"
                   }`}
                 >
@@ -505,7 +505,7 @@ export function LeadTable({
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value as SalesStatus)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#e1e6e3] bg-white text-xs text-[#182922] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
                 >
                   {ORDERED_SALES_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -526,7 +526,7 @@ export function LeadTable({
                 <button
                   type="button"
                   onClick={handleStatusConfirm}
-                  className="h-10 px-5 rounded-xl bg-[#083d34] hover:bg-[#0b4b40] text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="h-10 px-5 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Save Status
                 </button>

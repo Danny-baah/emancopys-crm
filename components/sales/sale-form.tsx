@@ -150,7 +150,7 @@ export function SaleForm({
             type="text"
             {...register("title")}
             placeholder="e.g. Ashanti Precision - Corporate Website Redesign & Packaging"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
           />
           {errors.title && (
             <p className="text-[11px] text-red-500 mt-1">{errors.title.message}</p>
@@ -171,7 +171,7 @@ export function SaleForm({
               }}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
                 linkType === "customer"
-                  ? "bg-[#062e26] text-white border-[#062e26]"
+                  ? "bg-[#0f0e0c] text-white border-[#1a2321]"
                   : "bg-white text-[#708078] border-[#ece8e3] hover:border-[#b8dcd0]"
               }`}
             >
@@ -185,7 +185,7 @@ export function SaleForm({
               }}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
                 linkType === "lead"
-                  ? "bg-[#062e26] text-white border-[#062e26]"
+                  ? "bg-[#0f0e0c] text-white border-[#1a2321]"
                   : "bg-white text-[#708078] border-[#ece8e3] hover:border-[#b8dcd0]"
               }`}
             >
@@ -198,7 +198,7 @@ export function SaleForm({
               <select
                 value={selectedCustomerId || ""}
                 onChange={(e) => handlePartySelect("customer", e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
               >
                 <option value="">-- Select Customer Account --</option>
                 {customers.map((c) => (
@@ -213,7 +213,7 @@ export function SaleForm({
               <select
                 value={selectedLeadId || ""}
                 onChange={(e) => handlePartySelect("lead", e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
               >
                 <option value="">-- Select Lead Record --</option>
                 {leads.map((l) => (
@@ -235,7 +235,7 @@ export function SaleForm({
               type="text"
               {...register("serviceType")}
               placeholder="e.g. Website Design & Custom Print"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
 
@@ -248,7 +248,7 @@ export function SaleForm({
               step="any"
               {...register("estimatedValue", { valueAsNumber: true })}
               placeholder="e.g. 25000"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
         </div>
@@ -267,7 +267,7 @@ export function SaleForm({
             </label>
             <select
               {...register("status")}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             >
               {ORDERED_SALES_STATUSES.map((status) => {
                 const conf = SALES_STATUS_CONFIG[status];
@@ -287,7 +287,7 @@ export function SaleForm({
               </label>
               <select
                 {...register("assignedToId")}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
               >
                 <option value="">-- Select Team Member --</option>
                 {employees.map((emp) => (
@@ -316,7 +316,7 @@ export function SaleForm({
           <input
             type="date"
             {...register("nextContactDate")}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
           />
         </div>
       </div>
@@ -336,7 +336,7 @@ export function SaleForm({
               rows={3}
               {...register("interests")}
               placeholder="e.g. Modern responsive catalog, fast loading speed, embossed packaging labels..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
 
@@ -348,7 +348,7 @@ export function SaleForm({
               rows={3}
               {...register("objections")}
               placeholder="e.g. Concerned about 4-week delivery turnaround, seeking payment split..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
             />
           </div>
         </div>
@@ -361,7 +361,7 @@ export function SaleForm({
             rows={3}
             {...register("notes")}
             placeholder="Context on negotiation history, decision makers, and closing approach..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#062e26]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#ece8e3] bg-[#fcfbf9] text-xs text-[#182922] focus:outline-none focus:border-[#1f4847]"
           />
         </div>
       </div>
@@ -379,7 +379,7 @@ export function SaleForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#062e26] text-white text-xs font-medium hover:bg-[#0b4337] transition-all shadow-xs"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0f0e0c] text-white text-xs font-medium hover:bg-[#1f4847] transition-all shadow-xs"
         >
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           <span>{saleId ? "Save Changes" : "Create Deal"}</span>

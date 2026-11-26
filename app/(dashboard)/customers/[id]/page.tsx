@@ -72,8 +72,8 @@ export default async function CustomerDetailsPage({ params }: CustomerDetailsPag
         };
       case ActivityType.MEETING:
         return {
-          icon: <Calendar className="w-3.5 h-3.5 text-[#c95965]" />,
-          bg: "bg-[#fdeef0] border-[#fad5d9]",
+          icon: <Calendar className="w-3.5 h-3.5 text-[#1f4847]" />,
+          bg: "bg-[#eef5f4] border-[#cbe2df]",
           label: "Meeting",
         };
       case ActivityType.EMAIL:
@@ -114,7 +114,7 @@ export default async function CustomerDetailsPage({ params }: CustomerDetailsPag
               {customer.companyName}
             </h1>
             {isArchived ? (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#fdeef0] text-[#c95965] border border-[#fad5d9]">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#faf6f0] text-[#786c5e] border border-[#ebdccb]">
                 Archived
               </span>
             ) : (
@@ -160,7 +160,7 @@ export default async function CustomerDetailsPage({ params }: CustomerDetailsPag
           {/* Key Contact Card */}
           <div className="bg-white rounded-[24px] p-6 lg:p-7 border border-[#e8ecea] shadow-[0_10px_30px_rgba(0,0,0,0.02)] space-y-4">
             <div className="flex items-center gap-2.5 pb-2 border-b border-[#f0f3f1]">
-              <div className="w-8 h-8 rounded-lg bg-[#fdeef0] text-[#c95965] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-[#eef5f4] text-[#1f4847] border border-[#d0e4e2] flex items-center justify-center">
                 <User className="w-4 h-4" />
               </div>
               <div>
@@ -186,7 +186,7 @@ export default async function CustomerDetailsPage({ params }: CustomerDetailsPag
                 {customer.email ? (
                   <a
                     href={`mailto:${customer.email}`}
-                    className="text-[#083d34] hover:underline font-medium"
+                    className="text-[#1f4847] hover:underline font-medium"
                   >
                     {customer.email}
                   </a>
@@ -266,7 +266,7 @@ export default async function CustomerDetailsPage({ params }: CustomerDetailsPag
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#083d34] hover:underline flex items-center gap-1.5 mt-0.5"
+                  className="font-medium text-[#1f4847] hover:underline flex items-center gap-1.5 mt-0.5"
                 >
                   <Globe className="w-3.5 h-3.5 text-[#8a9992]" />
                   <span>{customer.website}</span>

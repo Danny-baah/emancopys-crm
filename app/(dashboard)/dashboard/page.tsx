@@ -288,16 +288,16 @@ export default async function DashboardPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/payments"
-            className="px-3.5 py-2 rounded-2xl bg-white border border-[#e1e6e3] text-xs font-semibold text-[#182922] hover:bg-[#fafbfb] transition-all shadow-2xs flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-2xl bg-white border border-[#e7e1d5] text-xs font-semibold text-[#0f0e0c] hover:bg-[#faf6f0] transition-all shadow-2xs flex items-center gap-1.5"
           >
-            <CreditCard className="w-4 h-4 text-[#083d34]" />
+            <CreditCard className="w-4 h-4 text-[#1f4847]" />
             <span>Payments Hub</span>
           </Link>
           <Link
             href="/services"
-            className="px-3.5 py-2 rounded-2xl bg-[#083d34] text-white text-xs font-semibold hover:bg-[#062e26] transition-all shadow-2xs flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-2xl bg-[#0f0e0c] text-white text-xs font-semibold hover:bg-[#1f4847] transition-all shadow-2xs flex items-center gap-1.5"
           >
-            <Sparkles className="w-4 h-4 text-[#f5adb2]" />
+            <Sparkles className="w-4 h-4 text-[#4a8b87]" />
             <span>MRR & Retainers</span>
           </Link>
         </div>
@@ -305,42 +305,13 @@ export default async function DashboardPage() {
 
       {/* 2. Top Tier Financial & Cashflow Cards (4 Distinct Visual Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Metric 8: Booked Order Revenue (Featured Dark Pine Green Card with Botanical Artwork) */}
-        <div className="relative overflow-hidden rounded-[26px] bg-[#062e26] text-white p-6 shadow-[0_12px_30px_rgba(6,46,38,0.15)] flex flex-col justify-between min-h-[160px]">
-          <div className="absolute -bottom-2 -right-2 w-32 h-32 pointer-events-none opacity-80">
-            <svg viewBox="0 0 150 150" fill="none" className="w-full h-full">
-              <defs>
-                <linearGradient id="dbLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#f5adb2" />
-                  <stop offset="100%" stopColor="#c86e75" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M130 150 C110 110 90 70 80 30"
-                stroke="#c86e75"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M80 30 C70 5 80 -15 90 -20 C95 10 90 25 80 30 Z"
-                fill="url(#dbLeaf)"
-              />
-              <path
-                d="M85 55 C55 35 35 45 25 60 C40 80 65 80 85 55 Z"
-                fill="url(#dbLeaf)"
-              />
-              <path
-                d="M90 85 C120 65 145 75 155 90 C140 110 115 105 90 85 Z"
-                fill="url(#dbLeaf)"
-              />
-            </svg>
-          </div>
-
+        {/* Metric 8: Booked Order Revenue (Obsidian & Teal Theme) */}
+        <div className="relative overflow-hidden rounded-[26px] bg-[#0f1413] text-white p-6 shadow-sm border border-[#1a2321] flex flex-col justify-between min-h-[160px]">
           <div className="relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-[#0e3b32] border border-[#1a4f44] flex items-center justify-center text-[#9ab7b0]">
-              <DollarSign className="w-5 h-5 text-[#52c41a]" />
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#4a8b87]">
+              <DollarSign className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#9ab7b0] mt-3">
+            <div className="text-xs font-medium text-[#9ca3af] mt-3">
               8. Booked Order Value
             </div>
             <div className="font-serif text-3xl font-normal text-white mt-1">
@@ -348,63 +319,63 @@ export default async function DashboardPage() {
             </div>
           </div>
 
-          <div className="relative z-10 text-xs text-[#9ab7b0] font-medium flex items-center gap-1 mt-2">
+          <div className="relative z-10 text-xs text-[#9ca3af] font-medium flex items-center gap-1 mt-2">
             <span>Cash collected: {formatCurrency(totalCashReceived)}</span>
           </div>
         </div>
 
-        {/* Metric 9: Recurring Monthly Revenue (Soft Blush Pink) */}
-        <div className="rounded-[26px] bg-[#fef1f2] border border-[#fcd9dd] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
+        {/* Metric 9: Recurring Monthly Revenue (EmanCopys Teal Theme) */}
+        <div className="rounded-[26px] bg-[#eef5f4] border border-[#cbe2df] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#fce2e6] border border-[#f8cad0] flex items-center justify-center text-[#d76a74]">
+            <div className="w-10 h-10 rounded-xl bg-[#dceceb] border border-[#badcd8] flex items-center justify-center text-[#1f4847]">
               <Sparkles className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#4a6360] mt-3">
               9. Recurring Revenue (MRR)
             </div>
-            <div className="font-serif text-3xl font-normal text-[#13231c] mt-1">
+            <div className="font-serif text-3xl font-normal text-[#0f0e0c] mt-1">
               {formatCurrency(recurringMRR)}
-              <span className="text-xs font-sans text-[#708078] font-normal">/mo</span>
+              <span className="text-xs font-sans text-[#5f706b] font-normal">/mo</span>
             </div>
           </div>
-          <div className="text-xs text-[#2e7d32] font-medium flex items-center gap-1 mt-2">
+          <div className="text-xs text-[#1f4847] font-medium flex items-center gap-1 mt-2">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>{soldRecurringServices.length} active service agreements</span>
           </div>
         </div>
 
-        {/* Metric 7: Outstanding Payments (Warm Ivory) */}
-        <div className="rounded-[26px] bg-[#fbf5ee] border border-[#faecd8] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
+        {/* Metric 7: Outstanding Payments (Warm Sand Theme) */}
+        <div className="rounded-[26px] bg-[#faf6f0] border border-[#ebdccb] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#f9ebd7] border border-[#f5dfbf] flex items-center justify-center text-[#ba7528]">
+            <div className="w-10 h-10 rounded-xl bg-[#f5ecdd] border border-[#e8d6be] flex items-center justify-center text-[#96601a]">
               <Clock className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#6b6052] mt-3">
               7. Outstanding Payments
             </div>
-            <div className="font-serif text-3xl font-normal text-[#c95965] mt-1">
+            <div className="font-serif text-3xl font-normal text-[#96601a] mt-1">
               {formatCurrency(totalOutstandingPayments)}
             </div>
           </div>
-          <div className="text-xs text-[#708078] font-normal mt-2">
+          <div className="text-xs text-[#786c5e] font-normal mt-2">
             Unpaid balance across client orders
           </div>
         </div>
 
-        {/* Metric 1: Total Active Customers (Sage Green) */}
-        <div className="rounded-[26px] bg-[#f0f7f3] border border-[#d6ebd9] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
+        {/* Metric 1: Total Active Customers (White & Warm Cream) */}
+        <div className="rounded-[26px] bg-white border border-[#e7e1d5] p-6 shadow-2xs flex flex-col justify-between min-h-[160px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#e0f1e7] border border-[#cbe4d5] flex items-center justify-center text-[#377b58]">
+            <div className="w-10 h-10 rounded-xl bg-[#eef5f4] border border-[#d0e4e2] flex items-center justify-center text-[#1f4847]">
               <Users className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#5f6964] mt-3">
               1. Total Active Clients
             </div>
-            <div className="font-serif text-3xl font-normal text-[#13231c] mt-1">
+            <div className="font-serif text-3xl font-normal text-[#0f0e0c] mt-1">
               {totalCustomers}
             </div>
           </div>
-          <div className="text-xs text-[#708078] font-normal mt-2">
+          <div className="text-xs text-[#71807b] font-normal mt-2">
             {archivedCount} archived clients preserved
           </div>
         </div>
@@ -415,13 +386,13 @@ export default async function DashboardPage() {
         {/* Metric 2: New Leads */}
         <Link
           href="/leads?status=NEW"
-          className="p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#083d34] transition-all shadow-xs group"
+          className="p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#1f4847] transition-all shadow-xs group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-[#708078] uppercase tracking-wider">
               2. New Leads
             </span>
-            <UserPlus className="w-4 h-4 text-[#8aa9a1] group-hover:text-[#083d34] transition-colors" />
+            <UserPlus className="w-4 h-4 text-[#8aa9a1] group-hover:text-[#1f4847] transition-colors" />
           </div>
           <span className="font-serif text-3xl font-semibold text-[#182922] mt-2 block">
             {newLeadsCount}
@@ -434,13 +405,13 @@ export default async function DashboardPage() {
         {/* Metric 3: Open Quotations */}
         <Link
           href="/quotations"
-          className="p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#083d34] transition-all shadow-xs group"
+          className="p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#1f4847] transition-all shadow-xs group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-[#708078] uppercase tracking-wider">
               3. Open Quotes
             </span>
-            <FileText className="w-4 h-4 text-[#8aa9a1] group-hover:text-[#083d34] transition-colors" />
+            <FileText className="w-4 h-4 text-[#8aa9a1] group-hover:text-[#1f4847] transition-colors" />
           </div>
           <span className="font-serif text-3xl font-semibold text-[#182922] mt-2 block">
             {openQuotationsCount}
@@ -453,7 +424,7 @@ export default async function DashboardPage() {
         {/* Metric 4: Won Orders */}
         <Link
           href="/orders"
-          className="p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#083d34] transition-all shadow-xs group"
+          className="p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#1f4847] transition-all shadow-xs group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-[#2d7a4f] uppercase tracking-wider">
@@ -472,15 +443,15 @@ export default async function DashboardPage() {
         {/* Metric 5: Lost Orders / Deals */}
         <div className="p-5 rounded-2xl bg-white border border-[#e8ecea] shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-[#c95965] uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-red-700 uppercase tracking-wider">
               5. Lost Orders
             </span>
-            <XCircle className="w-4 h-4 text-[#c95965]" />
+            <XCircle className="w-4 h-4 text-red-600" />
           </div>
-          <span className="font-serif text-3xl font-semibold text-[#c95965] mt-2 block">
+          <span className="font-serif text-3xl font-semibold text-red-700 mt-2 block">
             {totalLostCount}
           </span>
-          <span className="text-[10px] text-[#c95965] mt-0.5 block">
+          <span className="text-[10px] text-red-600 mt-0.5 block">
             Cancelled or lost deals
           </span>
         </div>
@@ -488,13 +459,13 @@ export default async function DashboardPage() {
         {/* Metric 6: Ongoing Projects */}
         <Link
           href="/projects"
-          className="col-span-2 sm:col-span-1 p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#083d34] transition-all shadow-xs group"
+          className="col-span-2 sm:col-span-1 p-5 rounded-2xl bg-white border border-[#e8ecea] hover:border-[#1f4847] transition-all shadow-xs group"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-[#708078] uppercase tracking-wider">
               6. Projects
             </span>
-            <Briefcase className="w-4 h-4 text-[#8aa9a1] group-hover:text-[#083d34] transition-colors" />
+            <Briefcase className="w-4 h-4 text-[#8aa9a1] group-hover:text-[#1f4847] transition-colors" />
           </div>
           <span className="font-serif text-3xl font-semibold text-[#182922] mt-2 block">
             {ongoingProjectsCount}
@@ -519,7 +490,7 @@ export default async function DashboardPage() {
           {isAdmin && (
             <Link
               href="/employees"
-              className="text-xs font-semibold text-[#083d34] hover:underline flex items-center gap-1 self-start sm:self-auto"
+              className="text-xs font-semibold text-[#1f4847] hover:underline flex items-center gap-1 self-start sm:self-auto"
             >
               <span>Manage Team</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -557,7 +528,7 @@ export default async function DashboardPage() {
                   <tr key={emp.id} className="hover:bg-[#fafbfb] transition-colors">
                     <td className="py-3.5 pr-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-full bg-[#083d34] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-[#1f4847] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
                           {initials}
                         </div>
                         <div>
@@ -670,7 +641,7 @@ export default async function DashboardPage() {
 
           <Link
             href="/sales"
-            className="text-xs font-semibold text-[#083d34] hover:underline pt-3 border-t border-[#f0f3f1] flex items-center justify-between mt-4"
+            className="text-xs font-semibold text-[#1f4847] hover:underline pt-3 border-t border-[#f0f3f1] flex items-center justify-between mt-4"
           >
             <span>View Deal Tasks</span>
             <ArrowRight className="w-3.5 h-3.5" />

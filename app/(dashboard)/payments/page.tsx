@@ -67,67 +67,67 @@ export default async function PaymentsPage({ searchParams }: PaymentsPageProps) 
 
       {/* 2. Overview Stat Cards (4 Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Card 1: Total Cash Received (Deep Forest Teal Featured Card) */}
-        <div className="relative overflow-hidden rounded-[26px] bg-[#062e26] text-white p-6 shadow-[0_12px_30px_rgba(6,46,38,0.15)] flex flex-col justify-between min-h-[150px]">
+        {/* Card 1: Total Cash Received (Obsidian & Teal) */}
+        <div className="relative overflow-hidden rounded-[26px] bg-[#0f1413] text-white p-6 shadow-sm border border-[#1a2321] flex flex-col justify-between min-h-[150px]">
           <div className="relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-[#0e3b32] border border-[#1a4f44] flex items-center justify-center text-[#9ab7b0]">
-              <CheckCircle2 className="w-5 h-5 text-[#52c41a]" />
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#4a8b87]">
+              <CheckCircle2 className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#9ab7b0] mt-3">
+            <div className="text-xs font-medium text-[#9ca3af] mt-3">
               Total Cash Received
             </div>
             <div className="font-serif text-2xl lg:text-3xl font-normal text-white mt-1">
               {formatCurrency(overview.totalCashReceived)}
             </div>
           </div>
-          <div className="text-xs text-[#9ab7b0] font-medium mt-2">
+          <div className="text-xs text-[#9ca3af] font-medium mt-2">
             From {paymentData.totalCount} recorded payment transactions
           </div>
         </div>
 
-        {/* Card 2: Total Outstanding Balance (Soft Blush Pink) */}
-        <div className="rounded-[26px] bg-[#fef1f2] border border-[#fcd9dd] p-6 shadow-2xs flex flex-col justify-between min-h-[150px]">
+        {/* Card 2: Total Outstanding Balance (Warm Sand) */}
+        <div className="rounded-[26px] bg-[#faf6f0] border border-[#ebdccb] p-6 shadow-2xs flex flex-col justify-between min-h-[150px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#fce2e6] border border-[#f8cad0] flex items-center justify-center text-[#d76a74]">
+            <div className="w-10 h-10 rounded-xl bg-[#f5ecdd] border border-[#e8d6be] flex items-center justify-center text-[#96601a]">
               <Clock className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#6b6052] mt-3">
               Outstanding Balance
             </div>
-            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#c95965] mt-1">
+            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#96601a] mt-1">
               {formatCurrency(overview.totalOutstanding)}
             </div>
           </div>
-          <div className="text-xs text-[#708078] font-normal mt-2">
+          <div className="text-xs text-[#786c5e] font-normal mt-2">
             Remaining uncollected across orders
           </div>
         </div>
 
-        {/* Card 3: Total Booked Order Revenue (Pastel Warm Ivory) */}
-        <div className="rounded-[26px] bg-[#fbf5ee] border border-[#faecd8] p-6 shadow-2xs flex flex-col justify-between min-h-[150px]">
+        {/* Card 3: Total Booked Order Revenue (Agency Teal Tint) */}
+        <div className="rounded-[26px] bg-[#eef5f4] border border-[#cbe2df] p-6 shadow-2xs flex flex-col justify-between min-h-[150px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#f9ebd7] border border-[#f5dfbf] flex items-center justify-center text-[#ba7528]">
+            <div className="w-10 h-10 rounded-xl bg-[#dceceb] border border-[#badcd8] flex items-center justify-center text-[#1f4847]">
               <DollarSign className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#4a6360] mt-3">
               Total Booked Orders
             </div>
-            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#13231c] mt-1">
+            <div className="font-serif text-2xl lg:text-3xl font-normal text-[#0f0e0c] mt-1">
               {formatCurrency(overview.totalBookedOrderValue)}
             </div>
           </div>
-          <div className="text-xs text-[#708078] font-normal mt-2">
+          <div className="text-xs text-[#5f706b] font-normal mt-2">
             Across {overview.totalOrdersCount} confirmed client orders
           </div>
         </div>
 
-        {/* Card 4: Order Payment Status Breakdown (Pastel Sage Green) */}
-        <div className="rounded-[26px] bg-[#f0f7f3] border border-[#d6ebd9] p-6 shadow-2xs flex flex-col justify-between min-h-[150px]">
+        {/* Card 4: Order Payment Status Breakdown (White Card) */}
+        <div className="rounded-[26px] bg-white border border-[#e7e1d5] p-6 shadow-2xs flex flex-col justify-between min-h-[150px]">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-[#e0f1e7] border border-[#cbe4d5] flex items-center justify-center text-[#377b58]">
+            <div className="w-10 h-10 rounded-xl bg-[#eef5f4] border border-[#d0e4e2] flex items-center justify-center text-[#1f4847]">
               <CreditCard className="w-5 h-5" />
             </div>
-            <div className="text-xs font-medium text-[#505f58] mt-3">
+            <div className="text-xs font-medium text-[#5f6964] mt-3">
               Orders Status
             </div>
             <div className="flex items-center gap-3 mt-1">
@@ -135,7 +135,7 @@ export default async function PaymentsPage({ searchParams }: PaymentsPageProps) 
                 {overview.fullyPaidOrdersCount} Paid
               </span>
               <span className="text-[#a0aca6]">•</span>
-              <span className="font-serif text-xl font-normal text-[#c95965]">
+              <span className="font-serif text-xl font-normal text-[#96601a]">
                 {overview.overdueOrdersCount} Overdue
               </span>
             </div>
@@ -156,7 +156,7 @@ export default async function PaymentsPage({ searchParams }: PaymentsPageProps) 
             name="search"
             defaultValue={search}
             placeholder="Search payments, orders, clients..."
-            className="w-full h-10 pl-10 pr-4 rounded-full border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#083d34] focus:ring-1 focus:ring-[#083d34] transition-all"
+            className="w-full h-10 pl-10 pr-4 rounded-full border border-[#e1e6e3] bg-white text-xs text-[#182922] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all"
           />
           {status !== "ALL" && (
             <input type="hidden" name="status" value={status} />
@@ -177,7 +177,7 @@ export default async function PaymentsPage({ searchParams }: PaymentsPageProps) 
                 href={`/payments?${searchParamQuery.toString()}`}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all shrink-0 ${
                   isActive
-                    ? "bg-[#083d34] text-white shadow-xs"
+                    ? "bg-[#1f4847] text-white shadow-xs"
                     : "bg-[#fbfaf8] text-[#556660] hover:bg-[#f0f3f1] border border-[#e1e6e3]"
                 }`}
               >

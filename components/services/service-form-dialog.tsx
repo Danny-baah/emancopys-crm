@@ -113,7 +113,7 @@ export function ServiceFormDialog({
           type="button"
           size="sm"
           onClick={() => setOpen(true)}
-          className="bg-[#083d34] hover:bg-[#062e26] text-white rounded-xl shadow-xs gap-1.5"
+          className="bg-[#1f4847] hover:bg-[#1f4847] text-white rounded-xl shadow-xs gap-1.5"
         >
           <Plus className="w-4 h-4" />
           <span>Add Custom Service</span>
@@ -124,7 +124,7 @@ export function ServiceFormDialog({
 
       <DialogContent className="sm:max-w-md bg-white rounded-3xl p-6 sm:p-7 border border-[#e1e6e3] shadow-xl">
         <DialogHeader className="mb-4">
-          <div className="flex items-center gap-2.5 text-[#083d34] mb-1">
+          <div className="flex items-center gap-2.5 text-[#1f4847] mb-1">
             <div className="w-9 h-9 rounded-xl bg-[#e8f6ed] text-[#2d7a4f] flex items-center justify-center">
               <Sparkles className="w-5 h-5" />
             </div>
@@ -152,7 +152,7 @@ export function ServiceFormDialog({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Speed Optimization & Caching"
-              className="rounded-xl border-[#e1e6e3] text-sm focus:border-[#083d34]"
+              className="rounded-xl border-[#e1e6e3] text-sm focus:border-[#1f4847]"
             />
           </div>
 
@@ -173,7 +173,7 @@ export function ServiceFormDialog({
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="0.00"
-                  className="pl-8 rounded-xl border-[#e1e6e3] text-sm focus:border-[#083d34]"
+                  className="pl-8 rounded-xl border-[#e1e6e3] text-sm focus:border-[#1f4847]"
                 />
               </div>
             </div>
@@ -206,7 +206,7 @@ export function ServiceFormDialog({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="rounded-xl border-[#e1e6e3] text-xs focus:border-[#083d34] resize-none"
+              className="rounded-xl border-[#e1e6e3] text-xs focus:border-[#1f4847] resize-none"
             />
           </div>
 
@@ -241,7 +241,7 @@ export function ServiceFormDialog({
             <Button
               type="submit"
               disabled={loading}
-              className="bg-[#083d34] hover:bg-[#062e26] text-white rounded-xl text-xs gap-1.5"
+              className="bg-[#1f4847] hover:bg-[#1f4847] text-white rounded-xl text-xs gap-1.5"
             >
               {loading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>{isEditing ? "Update Service" : "Save to Catalogue"}</span>
