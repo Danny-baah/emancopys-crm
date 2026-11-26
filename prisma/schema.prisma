@@ -25,14 +25,19 @@ enum ActivityType {
 
 
 model User {
-  id           String   @id @default(cuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  role         Role     @default(EMPLOYEE)
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                 String   @id @default(cuid())
+  name               String
+  email              String   @unique
+  passwordHash       String
+  role               Role     @default(EMPLOYEE)
+  isActive           Boolean  @default(true)
+  phone              String?
+  jobTitle           String?
+  mustChangePassword Boolean  @default(false)
+  lastLoginAt        DateTime?
+  organization       String?  @default("EmanCopys")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
   assignedCustomers Customer[]         @relation("AssignedCustomers")
   createdCustomers  Customer[]         @relation("CreatedCustomers")
@@ -492,6 +497,7 @@ enum AuditAction {
   PAYMENT_RECORDED
   ACTIVATED
   DEACTIVATED
+  PASSWORD_RESET
   OFFERED
   SOLD
   DECLINED

@@ -8,6 +8,11 @@ export interface AuthenticatedUser {
   email?: string | null;
   role: Role;
   isActive: boolean;
+  mustChangePassword?: boolean;
+  phone?: string | null;
+  jobTitle?: string | null;
+  organization?: string | null;
+  lastLoginAt?: Date | null;
 }
 
 export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
@@ -26,6 +31,11 @@ export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
         email: true,
         role: true,
         isActive: true,
+        mustChangePassword: true,
+        phone: true,
+        jobTitle: true,
+        organization: true,
+        lastLoginAt: true,
       },
     });
 
@@ -39,6 +49,11 @@ export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
       email: dbUser.email,
       role: dbUser.role,
       isActive: dbUser.isActive,
+      mustChangePassword: dbUser.mustChangePassword,
+      phone: dbUser.phone,
+      jobTitle: dbUser.jobTitle,
+      organization: dbUser.organization,
+      lastLoginAt: dbUser.lastLoginAt,
     };
   } catch {
     return null;
@@ -109,4 +124,17 @@ export function canManageProject(
     return true;
   }
   return project.assignedToId === user.id || project.createdById === user.id;
+}
+
+export function canManageQuotation(
+  user: AuthenticatedUser,
+  quotation: { responsibleEmployeeId?: string | null; createdById?: string | null }
+): boolean {
+  if (user.role === Role.ADMIN) {
+    return true;
+  }
+  return (
+    quotation.responsibleEmployeeId === user.id ||
+    quotation.createdById === user.id
+  );
 }

@@ -27,6 +27,8 @@ export default async function EditEmployeePage({
       id: true,
       name: true,
       email: true,
+      phone: true,
+      jobTitle: true,
       role: true,
       isActive: true,
     },

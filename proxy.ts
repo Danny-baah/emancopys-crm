@@ -9,6 +9,7 @@ export const proxy = auth((req) => {
   const isLoggedIn = !!req.auth?.user;
 
   const isAuthPage = pathname.startsWith("/login");
+  const isChangePasswordPage = pathname.startsWith("/change-password");
   const isProtected =
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/customers") ||
@@ -20,14 +21,29 @@ export const proxy = auth((req) => {
     pathname.startsWith("/payments") ||
     pathname.startsWith("/employees") ||
     pathname.startsWith("/services") ||
-    pathname.startsWith("/audit-logs");
+    pathname.startsWith("/audit-logs") ||
+    isChangePasswordPage;
 
   if (isProtected && !isLoggedIn) {
     const loginUrl = new URL("/login", req.url);
-    if (pathname !== "/dashboard") {
+    if (pathname !== "/dashboard" && !isChangePasswordPage) {
       loginUrl.searchParams.set("callbackUrl", encodeURI(pathname));
     }
     return NextResponse.redirect(loginUrl);
+  }
+
+  // Force first-login password change
+  if (isLoggedIn) {
+    const mustChangePassword = (req.auth?.user as { mustChangePassword?: boolean })
+      ?.mustChangePassword;
+
+    if (mustChangePassword && !isChangePasswordPage) {
+      return NextResponse.redirect(new URL("/change-password", req.url));
+    }
+
+    if (!mustChangePassword && isChangePasswordPage) {
+      return NextResponse.redirect(new URL("/dashboard", req.url));
+    }
   }
 
   // Admin-only route guard
@@ -41,7 +57,11 @@ export const proxy = auth((req) => {
   }
 
   if (isAuthPage && isLoggedIn) {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+    const mustChange = (req.auth?.user as { mustChangePassword?: boolean })
+      ?.mustChangePassword;
+    return NextResponse.redirect(
+      new URL(mustChange ? "/change-password" : "/dashboard", req.url)
+    );
   }
 
   if (pathname === "/") {

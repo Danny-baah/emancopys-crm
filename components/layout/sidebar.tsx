@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Role } from "@/lib/generated/prisma/enums";
 
 interface NavItem {
   name: string;
@@ -53,9 +54,10 @@ interface SidebarProps {
   className?: string;
   onClose?: () => void;
   isMobile?: boolean;
+  userRole?: Role;
 }
 
-export function Sidebar({ className, onClose, isMobile }: SidebarProps) {
+export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }: SidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -135,40 +137,42 @@ export function Sidebar({ className, onClose, isMobile }: SidebarProps) {
           </nav>
         </div>
 
-        {/* Section 2: Management & Security */}
-        <div className="mb-7">
-          <div className="px-3 mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#6b7c77] uppercase">
-            Management & Security
-          </div>
-          <nav className="space-y-1.5">
-            {adminNavItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = pathname.startsWith(item.href);
+        {/* Section 2: Management & Security (Super Admin Only) */}
+        {userRole === Role.ADMIN && (
+          <div className="mb-7">
+            <div className="px-3 mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#6b7c77] uppercase">
+              Management & Security
+            </div>
+            <nav className="space-y-1.5">
+              {adminNavItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = pathname.startsWith(item.href);
 
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={onClose}
-                  className={cn(
-                    "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all",
-                    isActive
-                      ? "bg-[#1f4847] text-white font-semibold shadow-xs"
-                      : "text-[#9ca3af] hover:text-white hover:bg-white/5 font-medium"
-                  )}
-                >
-                  <Icon
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={onClose}
                     className={cn(
-                      "h-4 w-4 shrink-0",
-                      isActive ? "text-[#7ec4bf]" : "text-[#71807b]"
+                      "flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all",
+                      isActive
+                        ? "bg-[#1f4847] text-white font-semibold shadow-xs"
+                        : "text-[#9ca3af] hover:text-white hover:bg-white/5 font-medium"
                     )}
-                  />
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+                  >
+                    <Icon
+                      className={cn(
+                        "h-4 w-4 shrink-0",
+                        isActive ? "text-[#7ec4bf]" : "text-[#71807b]"
+                      )}
+                    />
+                    <span>{item.name}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        )}
 
         {/* Section 3: Upcoming Modules */}
         <div className="mb-6">

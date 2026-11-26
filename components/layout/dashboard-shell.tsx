@@ -39,7 +39,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   return (
     <div className="flex min-h-screen bg-[#f5f1e8] text-[#0f0e0c] selection:bg-[#d0e4e2] selection:text-[#0f0e0c]">
       {/* Desktop Sticky/Fixed Sidebar */}
-      <Sidebar className="hidden md:flex sticky top-0 h-screen" />
+      <Sidebar userRole={user.role} className="hidden md:flex sticky top-0 h-screen" />
 
       {/* Mobile Slide-Out Drawer & Backdrop */}
       {mobileMenuOpen && (
@@ -55,6 +55,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
           <div className="relative w-72 max-w-[85vw] h-full z-50 animate-in slide-in-from-left duration-250 ease-out shadow-2xl">
             <Sidebar
               isMobile
+              userRole={user.role}
               onClose={() => setMobileMenuOpen(false)}
               className="w-full h-full"
             />
