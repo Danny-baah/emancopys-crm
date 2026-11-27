@@ -24,6 +24,7 @@ export const proxy = auth((req) => {
     pathname.startsWith("/audit-logs") ||
     isChangePasswordPage;
 
+  // Unauthenticated users accessing protected routes are redirected to login
   if (isProtected && !isLoggedIn) {
     const loginUrl = new URL("/login", req.url);
     if (pathname !== "/dashboard" && !isChangePasswordPage) {
@@ -32,10 +33,11 @@ export const proxy = auth((req) => {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Force first-login password change
-  if (isLoggedIn) {
-    const mustChangePassword = (req.auth?.user as { mustChangePassword?: boolean })
-      ?.mustChangePassword;
+  // Force first-login password change for protected routes only
+  if (isLoggedIn && isProtected) {
+    const mustChangePassword = (
+      req.auth?.user as { mustChangePassword?: boolean }
+    )?.mustChangePassword;
 
     if (mustChangePassword && !isChangePasswordPage) {
       return NextResponse.redirect(new URL("/change-password", req.url));
@@ -56,14 +58,6 @@ export const proxy = auth((req) => {
     }
   }
 
-  if (isAuthPage && isLoggedIn) {
-    const mustChange = (req.auth?.user as { mustChangePassword?: boolean })
-      ?.mustChangePassword;
-    return NextResponse.redirect(
-      new URL(mustChange ? "/change-password" : "/dashboard", req.url)
-    );
-  }
-
   if (pathname === "/") {
     return NextResponse.redirect(
       new URL(isLoggedIn ? "/dashboard" : "/login", req.url)
@@ -74,7 +68,5 @@ export const proxy = auth((req) => {
 });
 
 export const config = {
-  matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.png$).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\.png$).*)"],
 };

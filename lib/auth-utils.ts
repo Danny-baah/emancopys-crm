@@ -18,13 +18,16 @@ export interface AuthenticatedUser {
 export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
   try {
     const session = await auth();
-    if (!session?.user?.id) {
+    const userId = session?.user?.id || (session?.user as any)?.sub;
+    const userEmail = session?.user?.email;
+
+    if (!userId && !userEmail) {
       return null;
     }
 
     // Direct database validation to immediately reject deactivated accounts
-    const dbUser = await prisma.user.findUnique({
-      where: { id: session.user.id },
+    const dbUser = await prisma.user.findFirst({
+      where: userId ? { id: userId } : { email: userEmail! },
       select: {
         id: true,
         name: true,

@@ -15,6 +15,9 @@ export const authConfig = {
         token.role = (user as any).role;
         token.mustChangePassword = (user as any).mustChangePassword ?? false;
       }
+      if (!token.id && token.sub) {
+        token.id = token.sub;
+      }
       if (trigger === "update" && session) {
         if (typeof session.mustChangePassword === "boolean") {
           token.mustChangePassword = session.mustChangePassword;
@@ -23,8 +26,9 @@ export const authConfig = {
       return token;
     },
     async session({ session, token }) {
-      if (session.user && token.id) {
-        session.user.id = token.id as string;
+      const userId = (token.id as string) || (token.sub as string);
+      if (session.user && userId) {
+        session.user.id = userId;
         session.user.role = token.role as any;
         (session.user as any).mustChangePassword = (token.mustChangePassword as boolean) ?? false;
       }
