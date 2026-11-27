@@ -74,51 +74,52 @@ export async function getEmployees(
   }
 
   const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const hasFilter = Boolean(
+    search.trim() || (role && role !== "ALL") || isActive !== undefined
+  );
 
-  const [
-    totalCount,
-    activeCount,
-    inactiveCount,
-    recentlyAddedCount,
-    filteredCount,
-    users,
-  ] = await Promise.all([
-    prisma.user.count(),
-    prisma.user.count({ where: { isActive: true } }),
-    prisma.user.count({ where: { isActive: false } }),
-    prisma.user.count({ where: { createdAt: { gte: thirtyDaysAgo } } }),
-    prisma.user.count({ where: whereClause }),
-    prisma.user.findMany({
-      where: whereClause,
-      skip,
-      take,
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        isActive: true,
-        phone: true,
-        jobTitle: true,
-        organization: true,
-        mustChangePassword: true,
-        lastLoginAt: true,
-        createdAt: true,
-        updatedAt: true,
-        _count: {
-          select: {
-            assignedLeads: true,
-            assignedCustomers: true,
-            responsibleOrders: true,
-            assignedSaleTasks: {
-              where: { isCompleted: false },
-            },
+  // Execute queries cleanly to prevent connection pool exhaustion on serverless Postgres
+  const totalCount = await prisma.user.count();
+  const activeCount = await prisma.user.count({ where: { isActive: true } });
+  const inactiveCount = Math.max(0, totalCount - activeCount);
+  const recentlyAddedCount = await prisma.user.count({
+    where: { createdAt: { gte: thirtyDaysAgo } },
+  });
+
+  const filteredCount = hasFilter
+    ? await prisma.user.count({ where: whereClause })
+    : totalCount;
+
+  const users = await prisma.user.findMany({
+    where: whereClause,
+    skip,
+    take,
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      isActive: true,
+      phone: true,
+      jobTitle: true,
+      organization: true,
+      mustChangePassword: true,
+      lastLoginAt: true,
+      createdAt: true,
+      updatedAt: true,
+      _count: {
+        select: {
+          assignedLeads: true,
+          assignedCustomers: true,
+          responsibleOrders: true,
+          assignedSaleTasks: {
+            where: { isCompleted: false },
           },
         },
       },
-    }),
-  ]);
+    },
+  });
 
   return {
     employees: users,

@@ -1,8 +1,10 @@
 import { PrismaClient } from "@/lib/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
+  pool: Pool | undefined;
 };
 
 function createPrismaClient() {
@@ -11,8 +13,21 @@ function createPrismaClient() {
     throw new Error("DATABASE_URL is not configured in environment variables");
   }
 
-  // Use Neon's pooled connection via the PostgreSQL driver adapter
-  const adapter = new PrismaPg({ connectionString });
+  // Configure pg.Pool with proper connection limits and timeouts for Neon serverless
+  const pool =
+    globalForPrisma.pool ??
+    new Pool({
+      connectionString,
+      max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+    });
+
+  if (process.env.NODE_ENV !== "production") {
+    globalForPrisma.pool = pool;
+  }
+
+  const adapter = new PrismaPg(pool);
   return new PrismaClient({ adapter });
 }
 
