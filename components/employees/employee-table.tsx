@@ -146,7 +146,147 @@ export function EmployeeTable({
       )}
 
       <div className="bg-white rounded-3xl border border-[#e7e1d5] shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Employee Cards (Visible on screens < 768px) */}
+        <div className="md:hidden divide-y divide-[#f5f2ed]">
+          {employees.map((emp) => {
+            const initials = (emp.name || "EC")
+              .split(" ")
+              .map((w) => w[0])
+              .slice(0, 2)
+              .join("")
+              .toUpperCase();
+            const isSelf = emp.id === currentUserId;
+
+            return (
+              <div key={emp.id} className="p-4 space-y-3 bg-white">
+                {/* Employee Header */}
+                <div className="flex items-start justify-between gap-2">
+                  <Link
+                    href={`/employees/${emp.id}`}
+                    className="flex items-center gap-3 min-w-0 group"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-[#1f4847] text-white font-semibold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                      {initials}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-semibold text-xs text-[#0f0e0c] group-hover:text-[#1f4847] transition-colors flex items-center gap-1.5">
+                        <span className="truncate">{emp.name}</span>
+                        {isSelf && (
+                          <span className="text-[10px] text-[#4a8b87] font-semibold shrink-0">
+                            (You)
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-[#5f6964] truncate">
+                        {emp.email}
+                      </div>
+                      {emp.jobTitle && (
+                        <div className="text-[10px] text-[#708078] flex items-center gap-1 mt-0.5">
+                          <Briefcase className="w-2.5 h-2.5 text-[#8a9992]" />
+                          <span className="truncate">{emp.jobTitle}</span>
+                        </div>
+                      )}
+                    </div>
+                  </Link>
+
+                  <div className="shrink-0 flex flex-col items-end gap-1">
+                    {emp.role === Role.ADMIN ? (
+                      <Badge className="bg-[#f1edfb] text-[#6d51c7] border-[#ddd4f7] text-[9px] font-medium gap-1">
+                        <Shield className="w-2.5 h-2.5" />
+                        <span>Admin</span>
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-[#f0f7f3] text-[#1f4847] border-[#d6ebd9] text-[9px] font-medium">
+                        Employee
+                      </Badge>
+                    )}
+
+                    {emp.isActive ? (
+                      <Badge className="bg-[#e8f6ed] text-[#2d7a4f] border-[#cbe8d5] text-[9px] font-medium gap-1">
+                        <CheckCircle2 className="w-2.5 h-2.5" />
+                        <span>Active</span>
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-[#faf6f0] text-[#786c5e] border-[#ebdccb] text-[9px] font-medium gap-1">
+                        <XCircle className="w-2.5 h-2.5" />
+                        <span>Deactivated</span>
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+
+                {/* Metadata Row */}
+                <div className="flex items-center justify-between text-[11px] text-[#708078] pt-1 border-t border-[#f7faf8]">
+                  <span>Joined: {formatDate(emp.createdAt)}</span>
+                  <span>
+                    Last Login:{" "}
+                    {emp.lastLoginAt ? formatDate(emp.lastLoginAt) : "Never"}
+                  </span>
+                </div>
+
+                {/* Actions Toolbar */}
+                <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-[#f7faf8] flex-wrap">
+                  <Link
+                    href={`/employees/${emp.id}`}
+                    className="px-3 py-1.5 rounded-xl border border-[#e7e1d5] bg-white text-xs font-semibold text-[#0f0e0c] hover:bg-[#faf6f0] transition-colors shadow-2xs flex items-center gap-1"
+                  >
+                    <Eye className="w-3.5 h-3.5 text-[#708078]" />
+                    <span>View</span>
+                  </Link>
+
+                  <Link
+                    href={`/employees/${emp.id}/edit`}
+                    className="px-3 py-1.5 rounded-xl border border-[#e7e1d5] bg-white text-xs font-semibold text-[#0f0e0c] hover:bg-[#faf6f0] transition-colors shadow-2xs flex items-center gap-1"
+                  >
+                    <Edit className="w-3.5 h-3.5 text-[#708078]" />
+                    <span>Edit</span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setResetEmployee({
+                        id: emp.id,
+                        name: emp.name,
+                        email: emp.email,
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-xl border border-[#e7e1d5] bg-white text-xs font-semibold text-[#ba7528] hover:bg-[#faf6f0] transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
+                  >
+                    <KeyRound className="w-3.5 h-3.5" />
+                    <span>Reset</span>
+                  </button>
+
+                  {!isSelf && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleToggleStatus(emp.id, emp.isActive, emp.name)
+                      }
+                      disabled={loadingId === emp.id}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer shadow-2xs ${
+                        emp.isActive
+                          ? "text-red-700 hover:bg-red-50 border border-red-200 bg-white"
+                          : "text-emerald-700 hover:bg-emerald-50 border border-emerald-200 bg-white"
+                      }`}
+                    >
+                      {loadingId === emp.id ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin inline" />
+                      ) : emp.isActive ? (
+                        "Deactivate"
+                      ) : (
+                        "Activate"
+                      )}
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table View (Hidden on mobile) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full min-w-[850px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#f0eee9] bg-[#faf8f5] text-[10px] font-semibold tracking-wider text-[#708078] uppercase">

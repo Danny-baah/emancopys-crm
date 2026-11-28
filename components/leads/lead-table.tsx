@@ -238,7 +238,175 @@ export function LeadTable({
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            {/* Mobile Cards View (Visible on screens < 768px) */}
+            <div className="md:hidden divide-y divide-[#f0f3f1]">
+              {leads.map((l) => {
+                const isSelected = selectedIds.includes(l.id);
+                const canDelete = isAdmin || l.createdBy.id === currentUserId;
+                const initials = (l.companyName || "LD")
+                  .split(" ")
+                  .map((w) => w[0])
+                  .slice(0, 2)
+                  .join("")
+                  .toUpperCase();
+                const avatarColor = getAvatarColor(l.companyName);
+                const statusConfig = SALES_STATUS_CONFIG[l.status] || {
+                  label: l.status,
+                  bg: "bg-[#f4f7f5]",
+                  text: "text-[#556660]",
+                  border: "border-[#dbe3df]",
+                  step: 1,
+                };
+
+                return (
+                  <div
+                    key={l.id}
+                    className={`p-4 space-y-3 transition-colors ${
+                      isSelected ? "bg-[#f5f8f6]/70" : "bg-white"
+                    }`}
+                  >
+                    {/* Header: Company, Est Value & Checkbox */}
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleSelectRow(l.id)}
+                          className="w-4 h-4 rounded border-[#cbd5d0] text-[#1f4847] focus:ring-[#1f4847] cursor-pointer shrink-0"
+                        />
+                        <Link
+                          href={`/leads/${l.id}`}
+                          className="flex items-center gap-2 min-w-0 group"
+                        >
+                          <div
+                            className={`w-8 h-8 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 ${avatarColor}`}
+                          >
+                            {initials}
+                          </div>
+                          <div className="min-w-0">
+                            <span className="font-semibold text-xs text-[#182922] group-hover:text-[#1f4847] transition-colors truncate block">
+                              {l.companyName}
+                            </span>
+                            <span className="text-[10px] text-[#8a9992] truncate block">
+                              {l.location || l.industry || "Prospect"}
+                            </span>
+                          </div>
+                        </Link>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="font-serif font-bold text-xs text-[#182922] block">
+                          {formatCurrency(l.estimatedValue)}
+                        </span>
+                        <span className="text-[10px] text-[#8a9992]">
+                          {formatDate(l.createdAt)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Contact person & direct phone/email shortcuts */}
+                    <div className="flex items-center justify-between text-xs pt-1 border-t border-[#f7faf8]">
+                      <div className="text-[11px] text-[#2c3d36] font-medium truncate max-w-[190px]">
+                        {l.contactPerson}
+                        {l.jobTitle && <span className="text-[#8a9992]"> • {l.jobTitle}</span>}
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {l.phone && (
+                          <a
+                            href={`tel:${l.phone}`}
+                            className="p-1.5 rounded-lg bg-[#faf8f5] border border-[#ebdccb]/60 text-[#1f4847] hover:bg-[#eef5f4] transition-colors"
+                            title="Call lead"
+                          >
+                            <Phone className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {l.email && (
+                          <a
+                            href={`mailto:${l.email}`}
+                            className="p-1.5 rounded-lg bg-[#faf8f5] border border-[#ebdccb]/60 text-[#1f4847] hover:bg-[#eef5f4] transition-colors"
+                            title="Email lead"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Status & Assignee Row */}
+                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#f7faf8] flex-wrap">
+                      {/* Status Button */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStatusTarget(l);
+                          setNewStatus(l.status);
+                        }}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border ${getStatusBadge(
+                          l.status
+                        )} cursor-pointer`}
+                      >
+                        <span>{statusConfig.step}.</span>
+                        <span>{statusConfig.label}</span>
+                      </button>
+
+                      {/* Assignee Chip */}
+                      {l.assignedTo ? (
+                        isAdmin ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAssignTarget(l);
+                              setSelectedAssigneeId(l.assignedTo?.id || "");
+                            }}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#fafbfb] border border-[#e8ecea] text-xs font-semibold text-[#182922] cursor-pointer"
+                          >
+                            <div className="w-5 h-5 rounded-full bg-[#1f4847] text-white text-[9px] font-semibold flex items-center justify-center shrink-0">
+                              {(l.assignedTo.name || "EC").slice(0, 2).toUpperCase()}
+                            </div>
+                            <span className="truncate max-w-[100px]">{l.assignedTo.name}</span>
+                          </button>
+                        ) : (
+                          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xl bg-[#fafbfb] border border-[#e8ecea] text-[11px] text-[#182922]">
+                            <div className="w-4 h-4 rounded-full bg-[#1f4847] text-white text-[8px] font-semibold flex items-center justify-center shrink-0">
+                              {(l.assignedTo.name || "EC").slice(0, 2).toUpperCase()}
+                            </div>
+                            <span className="truncate max-w-[100px]">{l.assignedTo.name}</span>
+                          </div>
+                        )
+                      ) : isAdmin ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAssignTarget(l);
+                            setSelectedAssigneeId("");
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#faf8f5] border border-[#ebdccb] text-[#96601a] text-[11px] font-semibold cursor-pointer"
+                        >
+                          <UserPlus className="w-3 h-3 text-[#ba7528]" />
+                          <span>Assign</span>
+                        </button>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#faf8f5] text-[#96601a] border border-[#ebdccb]/60">
+                          Unassigned
+                        </span>
+                      )}
+
+                      {/* Row Action Link */}
+                      <Link
+                        href={`/leads/${l.id}`}
+                        className="p-1 text-xs font-semibold text-[#1f4847] hover:underline"
+                      >
+                        Details →
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View (Hidden on mobile) */}
+            <div className="hidden md:block overflow-x-auto">
             <table className="w-full min-w-[800px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[#f0f3f1] text-[10px] font-semibold tracking-wider text-[#8a9992] uppercase bg-[#fafbfb]/60">
@@ -540,6 +708,7 @@ export function LeadTable({
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 

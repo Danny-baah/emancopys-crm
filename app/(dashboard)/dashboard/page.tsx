@@ -589,7 +589,68 @@ export default async function DashboardPage() {
             </Link>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Team Performance Cards (Visible on screens < 768px) */}
+          <div className="md:hidden divide-y divide-[#f7faf8]">
+            {activeEmployees.map((emp) => {
+              const revenue = emp.responsibleOrders.reduce(
+                (sum, o) => sum + (o.totalAmount || 0),
+                0
+              );
+              const initials = (emp.name || "EC")
+                .split(" ")
+                .map((w) => w[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase();
+
+              return (
+                <div key={emp.id} className="p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-full bg-[#1f4847] text-white text-[10px] font-semibold flex items-center justify-center shrink-0">
+                        {initials}
+                      </div>
+                      <div>
+                        <span className="font-semibold text-xs text-[#182922] block">
+                          {emp.name}
+                        </span>
+                        <span className="text-[10px] text-[#8a9992]">
+                          {emp.email}
+                        </span>
+                      </div>
+                    </div>
+                    {emp.role === Role.ADMIN ? (
+                      <Badge className="bg-[#f1edfb] text-[#6d51c7] border-[#ddd4f7] text-[9px] font-medium">
+                        Admin
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-[#f0f7f3] text-[#377b58] border-[#d6ebd9] text-[9px] font-medium">
+                        Employee
+                      </Badge>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 pt-1 border-t border-[#f7faf8] text-center text-xs">
+                    <div className="p-2 rounded-xl bg-[#faf8f5]">
+                      <div className="text-[10px] text-[#8a9992]">Leads</div>
+                      <div className="font-semibold text-[#182922] mt-0.5">{emp.assignedLeads.length}</div>
+                    </div>
+                    <div className="p-2 rounded-xl bg-[#faf8f5]">
+                      <div className="text-[10px] text-[#8a9992]">Orders</div>
+                      <div className="font-semibold text-[#2d7a4f] mt-0.5">{emp.responsibleOrders.length}</div>
+                    </div>
+                    <div className="p-2 rounded-xl bg-[#faf8f5]">
+                      <div className="text-[10px] text-[#8a9992]">Revenue</div>
+                      <div className="font-semibold text-[#182922] mt-0.5">{formatCurrency(revenue)}</div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop Table View (Hidden on mobile) */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full min-w-[700px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[#f0f3f1] text-[10px] font-semibold tracking-wider text-[#8a9992] uppercase">
@@ -720,7 +781,68 @@ export default async function DashboardPage() {
               </div>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+              {/* Mobile Cards for Assigned Leads (Visible on screens < 768px) */}
+              <div className="md:hidden divide-y divide-[#f7faf8]">
+                {myAssignedLeads.map((lead) => {
+                  const statusConfig = SALES_STATUS_CONFIG[lead.status] || {
+                    label: lead.status,
+                    bg: "bg-[#f4f7f5]",
+                    text: "text-[#556660]",
+                    border: "border-[#dbe3df]",
+                    step: 1,
+                  };
+                  const initials = (lead.companyName || "LD")
+                    .split(" ")
+                    .map((w) => w[0])
+                    .slice(0, 2)
+                    .join("")
+                    .toUpperCase();
+
+                  return (
+                    <div key={lead.id} className="p-3.5 space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <Link href={`/leads/${lead.id}`} className="flex items-center gap-2.5 group min-w-0">
+                          <div className="w-8 h-8 rounded-full bg-[#1f4847] text-white text-[10px] font-semibold flex items-center justify-center shrink-0">
+                            {initials}
+                          </div>
+                          <div className="min-w-0">
+                            <span className="font-semibold text-xs text-[#182922] group-hover:text-[#1f4847] transition-colors truncate block">
+                              {lead.companyName}
+                            </span>
+                            <span className="text-[10px] text-[#8a9992] truncate block">
+                              {lead.contactPerson}
+                            </span>
+                          </div>
+                        </Link>
+
+                        <span className="font-serif font-bold text-xs text-[#182922] shrink-0">
+                          {formatCurrency(lead.estimatedValue || 0)}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#f7faf8]">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${statusConfig.bg} ${statusConfig.text} ${statusConfig.border}`}
+                        >
+                          <span>{statusConfig.step}.</span> {statusConfig.label}
+                        </span>
+
+                        <Link
+                          href={`/leads/${lead.id}`}
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-xl border border-[#e1e6e3] hover:border-[#1f4847] bg-white text-xs font-semibold text-[#182922] hover:text-[#1f4847] transition-all shadow-2xs"
+                        >
+                          <span>Work On Lead</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table View (Hidden on mobile) */}
+              <div className="hidden md:block overflow-x-auto">
               <table className="w-full min-w-[700px] text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#f0f3f1] text-[10px] font-semibold tracking-wider text-[#8a9992] uppercase">
@@ -801,7 +923,8 @@ export default async function DashboardPage() {
                 </tbody>
               </table>
             </div>
-          )}
+          </>
+        )}
         </div>
       )}
 

@@ -178,7 +178,7 @@ export function LeadAssignmentCard({
             </div>
           </div>
         ) : (
-          <div className="p-4 rounded-2xl bg-[#faf8f5] border border-[#ebdccb]/60 flex items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-[#faf8f5] border border-[#ebdccb]/60 flex flex-col sm:flex-row sm:items-center items-start justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#f5ecdd] border border-[#ebdccb] text-[#96601a] font-semibold text-xs flex items-center justify-center shrink-0">
                 <UserPlus className="w-4 h-4" />
@@ -200,7 +200,7 @@ export function LeadAssignmentCard({
                   setSelectedEmployeeId("");
                   setIsDialogOpen(true);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-[#0f0e0c] hover:bg-[#1f4847] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-2xs"
+                className="w-full sm:w-auto px-4 py-2 sm:py-1.5 rounded-xl bg-[#0f0e0c] hover:bg-[#1f4847] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-2xs text-center"
               >
                 Assign Now
               </button>
