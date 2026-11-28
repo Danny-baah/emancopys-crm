@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireAuth, canManageCustomer, type AuthenticatedUser } from "@/lib/auth-utils";
+import { requireAuth, requireAdmin, canManageCustomer, type AuthenticatedUser } from "@/lib/auth-utils";
 import { customerSchema, type CustomerFormValues } from "@/lib/validations/customer";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { ActivityType, Role, AuditAction } from "@/lib/generated/prisma/enums";
@@ -450,7 +450,92 @@ export async function getAssignableUsers() {
       name: true,
       email: true,
       role: true,
+      jobTitle: true,
     },
     orderBy: { name: "asc" },
   });
+}
+
+export async function assignCustomer(
+  customerId: string,
+  employeeId: string | null,
+  userContext?: AuthenticatedUser
+) {
+  const user = userContext || (await requireAdmin());
+
+  const customer = await prisma.customer.findUnique({
+    where: { id: customerId },
+    select: {
+      id: true,
+      companyName: true,
+      assignedToId: true,
+      assignedTo: { select: { id: true, name: true, email: true } },
+    },
+  });
+
+  if (!customer) {
+    throw new Error("Customer record not found.");
+  }
+
+  let assignedEmployee: {
+    id: string;
+    name: string | null;
+    email: string | null;
+    role: Role;
+    jobTitle: string | null;
+  } | null = null;
+
+  if (employeeId) {
+    assignedEmployee = await prisma.user.findFirst({
+      where: { id: employeeId, isActive: true },
+      select: { id: true, name: true, email: true, role: true, jobTitle: true },
+    });
+    if (!assignedEmployee) {
+      throw new Error("Selected employee not found or inactive.");
+    }
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.customer.update({
+      where: { id: customerId },
+      data: {
+        assignedToId: employeeId || null,
+      },
+    });
+
+    const activityTitle = employeeId ? "Consultant Assigned" : "Consultant Cleared";
+    const activityDesc = employeeId
+      ? `Account assigned to ${assignedEmployee?.name || assignedEmployee?.email} by ${user.name || "Administrator"}.`
+      : `Account assignment cleared by ${user.name || "Administrator"}.`;
+
+    await tx.customerActivity.create({
+      data: {
+        customerId,
+        userId: user.id,
+        activityType: ActivityType.NOTE,
+        title: activityTitle,
+        description: activityDesc,
+      },
+    });
+  });
+
+  await logAudit({
+    userId: user.id,
+    action: AuditAction.ASSIGNMENT,
+    entityType: "CUSTOMER",
+    entityId: customerId,
+    entityName: customer.companyName,
+    details: employeeId
+      ? `Assigned customer "${customer.companyName}" to ${assignedEmployee?.name || assignedEmployee?.email}.`
+      : `Removed consultant assignment from customer "${customer.companyName}".`,
+  });
+
+  revalidatePath(`/customers/${customerId}`);
+  revalidatePath("/customers");
+  revalidatePath("/dashboard");
+
+  return {
+    success: true,
+    assignedTo: assignedEmployee,
+  };
 }

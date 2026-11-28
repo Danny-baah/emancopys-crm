@@ -14,11 +14,17 @@ import {
   Edit,
   Trash2,
   CheckCircle,
+  UserCheck,
+  UserPlus,
+  Loader2,
+  Check,
+  ShieldAlert,
 } from "lucide-react";
-import { SalesStatus } from "@/lib/generated/prisma/enums";
+import { SalesStatus, Role } from "@/lib/generated/prisma/enums";
 import { ORDERED_SALES_STATUSES, SALES_STATUS_CONFIG } from "@/lib/constants/sales";
-import { deleteLead, updateLeadStatus } from "@/actions/leads";
+import { deleteLead, updateLeadStatus, assignLead } from "@/actions/leads";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -56,6 +62,14 @@ interface LeadItem {
   }[];
 }
 
+export interface ActiveEmployeeItem {
+  id: string;
+  name: string | null;
+  email: string | null;
+  role: Role;
+  jobTitle?: string | null;
+}
+
 interface LeadTableProps {
   leads: LeadItem[];
   totalCount: number;
@@ -63,6 +77,7 @@ interface LeadTableProps {
   totalPages: number;
   currentUserId: string;
   isAdmin: boolean;
+  activeEmployees?: ActiveEmployeeItem[];
 }
 
 export function LeadTable({
@@ -72,6 +87,7 @@ export function LeadTable({
   totalPages,
   currentUserId,
   isAdmin,
+  activeEmployees = [],
 }: LeadTableProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -85,6 +101,11 @@ export function LeadTable({
   // Status Change Dialog state
   const [statusTarget, setStatusTarget] = useState<LeadItem | null>(null);
   const [newStatus, setNewStatus] = useState<SalesStatus>(SalesStatus.NEW_LEAD);
+
+  // Assignment Dialog state
+  const [assignTarget, setAssignTarget] = useState<LeadItem | null>(null);
+  const [selectedAssigneeId, setSelectedAssigneeId] = useState<string>("");
+  const [isAssigning, setIsAssigning] = useState(false);
 
   function toggleSelectAll() {
     if (selectedIds.length === leads.length) {
@@ -135,6 +156,30 @@ export function LeadTable({
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Failed to update status.";
       toast.error(message);
+    }
+  }
+
+  async function handleAssignConfirm() {
+    if (!assignTarget) return;
+    setIsAssigning(true);
+    try {
+      const res = await assignLead(assignTarget.id, selectedAssigneeId || null);
+      if (res.success) {
+        const empName = res.assignedTo?.name || "Unassigned";
+        toast.success(
+          selectedAssigneeId
+            ? `Lead "${assignTarget.companyName}" assigned to ${empName}`
+            : `Lead "${assignTarget.companyName}" moved to open pool`
+        );
+        setAssignTarget(null);
+        router.refresh();
+      }
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : "Failed to assign lead.";
+      toast.error(message);
+    } finally {
+      setIsAssigning(false);
     }
   }
 
@@ -339,16 +384,62 @@ export function LeadTable({
 
                       {/* Assigned To */}
                       <td className="py-4 px-3">
-                        <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-[#1f4847] text-white text-[10px] font-medium flex items-center justify-center shrink-0">
-                            {l.assignedTo?.name
-                              ? l.assignedTo.name.slice(0, 2).toUpperCase()
-                              : "EC"}
-                          </div>
-                          <span className="text-[#3c4c45]">
-                            {l.assignedTo?.name || "Unassigned"}
+                        {l.assignedTo ? (
+                          isAdmin ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAssignTarget(l);
+                                setSelectedAssigneeId(l.assignedTo?.id || "");
+                              }}
+                              className="group inline-flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-xl hover:bg-[#eef5f4] border border-transparent hover:border-[#badcd8] transition-all text-left cursor-pointer"
+                              title="Click to reassign employee"
+                            >
+                              <div className="w-6 h-6 rounded-full bg-[#1f4847] text-white text-[10px] font-semibold flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                                {(l.assignedTo.name || "EC")
+                                  .split(" ")
+                                  .map((w) => w[0])
+                                  .slice(0, 2)
+                                  .join("")
+                                  .toUpperCase()}
+                              </div>
+                              <span className="font-semibold text-xs text-[#182922] group-hover:text-[#1f4847] truncate max-w-[120px]">
+                                {l.assignedTo.name}
+                              </span>
+                            </button>
+                          ) : (
+                            <div className="inline-flex items-center gap-2">
+                              <div className="w-6 h-6 rounded-full bg-[#1f4847] text-white text-[10px] font-semibold flex items-center justify-center shrink-0">
+                                {(l.assignedTo.name || "EC")
+                                  .split(" ")
+                                  .map((w) => w[0])
+                                  .slice(0, 2)
+                                  .join("")
+                                  .toUpperCase()}
+                              </div>
+                              <span className="font-semibold text-xs text-[#182922] truncate max-w-[120px]">
+                                {l.assignedTo.name}
+                              </span>
+                            </div>
+                          )
+                        ) : isAdmin ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAssignTarget(l);
+                              setSelectedAssigneeId("");
+                            }}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#faf8f5] hover:bg-[#f5ecdd] border border-[#ebdccb] text-[#96601a] text-[11px] font-semibold transition-colors cursor-pointer shadow-2xs"
+                            title="Assign to team member"
+                          >
+                            <UserPlus className="w-3.5 h-3.5 text-[#ba7528]" />
+                            <span>Assign</span>
+                          </button>
+                        ) : (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#faf8f5] text-[#96601a] border border-[#ebdccb]/60">
+                            Unassigned
                           </span>
-                        </div>
+                        )}
                       </td>
 
                       {/* Date Added */}
@@ -401,11 +492,26 @@ export function LeadTable({
                                     setStatusTarget(l);
                                     setNewStatus(l.status);
                                   }}
-                                  className="w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-[#182922] hover:bg-[#f5f8f6] transition-colors text-left"
+                                  className="w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-[#182922] hover:bg-[#f5f8f6] transition-colors text-left cursor-pointer"
                                 >
                                   <CheckCircle className="w-3.5 h-3.5 text-[#708078]" />
                                   <span>Change Status</span>
                                 </button>
+
+                                {isAdmin && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setActiveMenuId(null);
+                                      setAssignTarget(l);
+                                      setSelectedAssigneeId(l.assignedTo?.id || "");
+                                    }}
+                                    className="w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-[#182922] hover:bg-[#f5f8f6] transition-colors text-left cursor-pointer"
+                                  >
+                                    <UserCheck className="w-3.5 h-3.5 text-[#1f4847]" />
+                                    <span>{l.assignedTo ? "Reassign Lead" : "Assign Lead"}</span>
+                                  </button>
+                                )}
 
                                 {canDelete && (
                                   <>
@@ -566,6 +672,134 @@ export function LeadTable({
               >
                 {isDeleting ? "Deleting..." : "Confirm Delete"}
               </button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Quick Assign Lead Dialog (Admin Only) */}
+      {isAdmin && assignTarget && (
+        <Dialog open={Boolean(assignTarget)} onOpenChange={() => setAssignTarget(null)}>
+          <DialogContent className="sm:max-w-md rounded-[26px] bg-white border border-[#e8ecea] p-6 sm:p-8">
+            <DialogHeader>
+              <DialogTitle className="font-serif text-xl font-semibold text-[#13231c]">
+                Assign Lead
+              </DialogTitle>
+              <DialogDescription className="text-xs text-[#708078] mt-1">
+                Choose an employee to manage &quot;{assignTarget.companyName}&quot;.
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-4 pt-3">
+              <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                {activeEmployees.map((emp) => {
+                  const empInitials = (emp.name || "EC")
+                    .split(" ")
+                    .map((w) => w[0])
+                    .slice(0, 2)
+                    .join("")
+                    .toUpperCase();
+                  const isSelected = selectedAssigneeId === emp.id;
+
+                  return (
+                    <div
+                      key={emp.id}
+                      onClick={() => setSelectedAssigneeId(emp.id)}
+                      className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                        isSelected
+                          ? "bg-[#eef5f4] border-[#1f4847] shadow-2xs"
+                          : "bg-white border-[#e8ecea] hover:bg-[#fafbfb]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-8 h-8 rounded-full text-xs font-semibold flex items-center justify-center shrink-0 ${
+                            isSelected
+                              ? "bg-[#1f4847] text-white"
+                              : "bg-[#e8ecea] text-[#182922]"
+                          }`}
+                        >
+                          {empInitials}
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-semibold text-xs text-[#182922]">
+                              {emp.name}
+                            </span>
+                            <Badge
+                              className={`text-[8px] font-medium ${
+                                emp.role === Role.ADMIN
+                                  ? "bg-[#f1edfb] text-[#6d51c7] border-[#ddd4f7]"
+                                  : "bg-[#f0f7f3] text-[#377b58] border-[#d6ebd9]"
+                              }`}
+                            >
+                              {emp.role === Role.ADMIN ? "Admin" : "Employee"}
+                            </Badge>
+                          </div>
+                          <span className="text-[10px] text-[#708078] block">
+                            {emp.email}
+                          </span>
+                        </div>
+                      </div>
+
+                      {isSelected && (
+                        <div className="w-5 h-5 rounded-full bg-[#1f4847] text-white flex items-center justify-center shrink-0">
+                          <Check className="w-3 h-3" />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+
+                <div
+                  onClick={() => setSelectedAssigneeId("")}
+                  className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                    selectedAssigneeId === ""
+                      ? "bg-[#faf8f5] border-[#ba7528] shadow-2xs"
+                      : "bg-white border-[#e8ecea] hover:bg-[#fafbfb]"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-[#f9ebd7] text-[#ba7528] text-xs font-semibold flex items-center justify-center shrink-0">
+                      <ShieldAlert className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="font-semibold text-xs text-[#182922] block">
+                        Leave Unassigned
+                      </span>
+                      <span className="text-[10px] text-[#708078]">
+                        Return lead to the open pool
+                      </span>
+                    </div>
+                  </div>
+
+                  {selectedAssigneeId === "" && (
+                    <div className="w-5 h-5 rounded-full bg-[#ba7528] text-white flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3" />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#f0f3f1]">
+                <button
+                  type="button"
+                  disabled={isAssigning}
+                  onClick={() => setAssignTarget(null)}
+                  className="h-10 px-4 rounded-xl border border-[#e1e6e3] bg-white text-xs font-semibold text-[#556660] hover:border-[#cbd5d0] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={isAssigning}
+                  onClick={handleAssignConfirm}
+                  className="h-10 px-5 rounded-xl bg-[#1f4847] hover:bg-[#1f4847] text-white text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-60"
+                >
+                  {isAssigning && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  <span>Save Assignment</span>
+                </button>
+              </div>
             </div>
           </DialogContent>
         </Dialog>

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth-utils";
-import { getLeads } from "@/actions/leads";
+import { getLeads, getActiveTeamMembers } from "@/actions/leads";
 import { LeadFilters } from "@/components/leads/lead-filters";
 import { LeadTable } from "@/components/leads/lead-table";
 import { Role, SalesStatus } from "@/lib/generated/prisma/enums";
@@ -48,6 +48,7 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
     lostCount,
     pipelineSum,
     leadsData,
+    activeEmployees,
   ] = await Promise.all([
     prisma.lead.count({ where: userScope }),
     prisma.lead.count({ where: { ...userScope, status: SalesStatus.NEW_LEAD } }),
@@ -81,6 +82,7 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
       limit: 10,
       assignedToId,
     }),
+    isAdmin ? getActiveTeamMembers() : Promise.resolve([]),
   ]);
 
   const totalPipelineValue = pipelineSum._sum.estimatedValue || 0;
@@ -208,6 +210,7 @@ export default async function LeadsPage({ searchParams }: LeadsPageProps) {
         totalPages={leadsData.totalPages}
         currentUserId={user.id}
         isAdmin={isAdmin}
+        activeEmployees={activeEmployees}
       />
     </div>
   );

@@ -20,14 +20,14 @@ interface PaymentsPageProps {
 }
 
 export default async function PaymentsPage({ searchParams }: PaymentsPageProps) {
-  await requireAuth();
+  const user = await requireAuth();
   const params = await searchParams;
   const search = params.search || "";
   const status = params.status || "ALL";
   const page = parseInt(params.page || "1", 10);
 
   const [overview, paymentData] = await Promise.all([
-    getPaymentOverviewStats(),
+    getPaymentOverviewStats(user),
     getPayments({
       search,
       status,

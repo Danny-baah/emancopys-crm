@@ -415,10 +415,20 @@ export async function updateOrderPaymentDates(
   return { success: true };
 }
 
-export async function getPaymentOverviewStats() {
-  await requireAuth();
+export async function getPaymentOverviewStats(userContext?: AuthenticatedUser) {
+  const user = userContext || (await requireAuth());
 
   const orders = await prisma.order.findMany({
+    where:
+      user.role === Role.ADMIN
+        ? {}
+        : {
+            OR: [
+              { responsibleEmployeeId: user.id },
+              { createdById: user.id },
+              { customer: { assignedToId: user.id } },
+            ],
+          },
     select: {
       id: true,
       totalAmount: true,

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireAuth, type AuthenticatedUser } from "@/lib/auth-utils";
+import { requireAuth, requireAdmin, type AuthenticatedUser } from "@/lib/auth-utils";
 import { leadSchema, leadActivitySchema, type LeadFormValues, type LeadActivityFormValues } from "@/lib/validations/lead";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { SalesStatus, Role, AuditAction } from "@/lib/generated/prisma/enums";
@@ -450,4 +450,103 @@ export async function updateLeadStatus(
   safeRevalidate("/leads");
 
   return { success: true };
+}
+
+export async function assignLead(
+  leadId: string,
+  employeeId: string | null,
+  userContext?: AuthenticatedUser
+) {
+  const user = userContext || (await requireAdmin());
+
+  const lead = await prisma.lead.findUnique({
+    where: { id: leadId },
+    select: {
+      id: true,
+      companyName: true,
+      assignedToId: true,
+      assignedTo: { select: { id: true, name: true, email: true } },
+    },
+  });
+
+  if (!lead) {
+    throw new Error("Lead record not found.");
+  }
+
+  let assignedEmployee: {
+    id: string;
+    name: string | null;
+    email: string | null;
+    role: Role;
+    jobTitle: string | null;
+  } | null = null;
+
+  if (employeeId) {
+    assignedEmployee = await prisma.user.findFirst({
+      where: { id: employeeId, isActive: true },
+      select: { id: true, name: true, email: true, role: true, jobTitle: true },
+    });
+    if (!assignedEmployee) {
+      throw new Error("Selected employee not found or inactive.");
+    }
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.lead.update({
+      where: { id: leadId },
+      data: {
+        assignedToId: employeeId || null,
+      },
+    });
+
+    const activityTitle = employeeId ? "Lead Assigned" : "Lead Unassigned";
+    const activityDesc = employeeId
+      ? `Lead assigned to ${assignedEmployee?.name || assignedEmployee?.email} by ${user.name || "Administrator"}.`
+      : `Lead assignment removed by ${user.name || "Administrator"}.`;
+
+    await tx.leadActivity.create({
+      data: {
+        leadId,
+        userId: user.id,
+        activityType: "OTHER",
+        title: activityTitle,
+        description: activityDesc,
+      },
+    });
+  });
+
+  await logAudit({
+    userId: user.id,
+    action: AuditAction.ASSIGNMENT,
+    entityType: "LEAD",
+    entityId: leadId,
+    entityName: lead.companyName,
+    details: employeeId
+      ? `Assigned lead "${lead.companyName}" to ${assignedEmployee?.name || assignedEmployee?.email}.`
+      : `Removed assignment from lead "${lead.companyName}".`,
+  });
+
+  safeRevalidate(`/leads/${leadId}`);
+  safeRevalidate("/leads");
+  safeRevalidate("/dashboard");
+
+  return {
+    success: true,
+    assignedTo: assignedEmployee,
+  };
+}
+
+export async function getActiveTeamMembers() {
+  await requireAuth();
+  return prisma.user.findMany({
+    where: { isActive: true },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      jobTitle: true,
+    },
+    orderBy: { name: "asc" },
+  });
 }

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLeadById } from "@/actions/leads";
+import { getLeadById, getActiveTeamMembers } from "@/actions/leads";
+import { requireAuth } from "@/lib/auth-utils";
 import { LeadActivityDialog } from "@/components/leads/lead-activity-dialog";
-import { ActivityType, SalesStatus } from "@/lib/generated/prisma/enums";
+import { LeadAssignmentCard } from "@/components/leads/lead-assignment-card";
+import { ActivityType, SalesStatus, Role } from "@/lib/generated/prisma/enums";
 import { SALES_STATUS_CONFIG } from "@/lib/constants/sales";
 import { LeadStatusStepperClient } from "@/components/leads/lead-status-stepper-client";
 import {
@@ -31,8 +33,13 @@ interface LeadDetailsPageProps {
 
 export default async function LeadDetailsPage({ params }: LeadDetailsPageProps) {
   const { id } = await params;
+  const user = await requireAuth();
+  const isAdmin = user.role === Role.ADMIN;
 
-  const lead = await getLeadById(id);
+  const [lead, activeEmployees] = await Promise.all([
+    getLeadById(id),
+    isAdmin ? getActiveTeamMembers() : Promise.resolve([]),
+  ]);
 
   if (!lead) {
     notFound();
@@ -309,42 +316,15 @@ export default async function LeadDetailsPage({ params }: LeadDetailsPageProps) 
             </div>
           </div>
 
-          {/* Account Assignment */}
-          <div className="bg-white rounded-[24px] p-6 lg:p-7 border border-[#e8ecea] shadow-[0_10px_30px_rgba(0,0,0,0.02)] space-y-3">
-            <div className="flex items-center gap-2.5 pb-2 border-b border-[#f0f3f1]">
-              <div className="w-8 h-8 rounded-lg bg-[#fbf5ee] text-[#b8742b] flex items-center justify-center">
-                <UserCheck className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="font-semibold text-sm text-[#182922]">
-                  Internal Ownership
-                </h2>
-                <p className="text-[11px] text-[#708078]">
-                  Team responsibility.
-                </p>
-              </div>
-            </div>
-
-            <div className="text-xs space-y-2">
-              <div>
-                <span className="text-[#708078]">Assigned Consultant:</span>{" "}
-                <strong className="text-[#182922]">
-                  {lead.assignedTo?.name || "Unassigned (Open Pool)"}
-                </strong>
-                {lead.assignedTo?.email && (
-                  <span className="text-[#8a9992] ml-1">
-                    ({lead.assignedTo.email})
-                  </span>
-                )}
-              </div>
-              <div>
-                <span className="text-[#708078]">Registered by:</span>{" "}
-                <span className="text-[#182922] font-medium">
-                  {lead.createdBy?.name || "System Administrator"}
-                </span>
-              </div>
-            </div>
-          </div>
+          {/* Interactive Account Assignment & Ownership Card */}
+          <LeadAssignmentCard
+            leadId={lead.id}
+            leadName={lead.companyName}
+            assignedTo={lead.assignedTo}
+            createdBy={lead.createdBy}
+            isAdmin={isAdmin}
+            activeEmployees={activeEmployees}
+          />
 
           {/* Notes */}
           {lead.notes && (

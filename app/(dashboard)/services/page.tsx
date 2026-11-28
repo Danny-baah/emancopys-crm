@@ -22,8 +22,15 @@ export default async function ServicesPage() {
 
   const [catalogueServices, mrrSummary, customerAgreements] = await Promise.all([
     getCatalogueServices(),
-    getRecurringMonthlyRevenue(),
+    getRecurringMonthlyRevenue(user),
     prisma.customerService.findMany({
+      where: isAdmin
+        ? {}
+        : {
+            customer: {
+              OR: [{ assignedToId: user.id }, { createdById: user.id }],
+            },
+          },
       take: 20,
       orderBy: { createdAt: "desc" },
       include: {

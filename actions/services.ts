@@ -278,14 +278,21 @@ export async function updateCustomerServiceStatus(
   return { success: true, customerService: updated };
 }
 
-export async function getRecurringMonthlyRevenue() {
-  await requireAuth();
+export async function getRecurringMonthlyRevenue(userContext?: AuthenticatedUser) {
+  const user = userContext || (await requireAuth());
 
-  // Sum of agreedPrice of all SOLD recurring customer services
+  // Sum of agreedPrice of all SOLD recurring customer services (scoped for non-admins)
   const soldRecurring = await prisma.customerService.findMany({
     where: {
       status: ServiceStatus.SOLD,
       isRecurring: true,
+      ...(user.role === Role.ADMIN
+        ? {}
+        : {
+            customer: {
+              OR: [{ assignedToId: user.id }, { createdById: user.id }],
+            },
+          }),
     },
     select: {
       agreedPrice: true,
