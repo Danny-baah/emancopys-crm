@@ -78,6 +78,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
               alt="EmanCopys"
               width={130}
               height={32}
+              style={{ width: "auto", height: "auto" }}
               className="h-7 w-auto object-contain brightness-0 invert"
               priority
             />

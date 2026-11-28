@@ -85,6 +85,7 @@ function LoginForm() {
             alt="EmanCopys"
             width={120}
             height={30}
+            style={{ width: "auto", height: "auto" }}
             className="h-7 w-auto object-contain"
           />
           <span className="text-[10px] font-semibold tracking-[0.2em] text-[#1f4847] uppercase border-l border-[#e7e1d5] pl-2.5">
@@ -259,6 +260,7 @@ export default function LoginPage() {
                 alt="EmanCopys"
                 width={130}
                 height={32}
+                style={{ width: "auto", height: "auto" }}
                 className="h-8 w-auto brightness-0 invert object-contain"
                 priority
               />

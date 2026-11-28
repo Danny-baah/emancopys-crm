@@ -103,6 +103,7 @@ export default function ChangePasswordPage() {
               alt="EmanCopys"
               width={120}
               height={30}
+              style={{ width: "auto", height: "auto" }}
               className="h-7 w-auto object-contain"
               priority
             />

@@ -318,6 +318,7 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
             alt="EmanCopys"
             width={110}
             height={28}
+            style={{ width: "auto", height: "auto" }}
             className="h-6 w-auto object-contain"
           />
         </div>
