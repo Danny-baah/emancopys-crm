@@ -21,34 +21,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Role } from "@/lib/generated/prisma/enums";
-
-interface NavItem {
-  name: string;
-  href: string;
-  icon: React.ElementType;
-}
-
-const coreNavItems: NavItem[] = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Customers", href: "/customers", icon: Users },
-  { name: "Leads", href: "/leads", icon: UserPlus },
-  { name: "Sales", href: "/sales", icon: TrendingUp },
-  { name: "Quotations", href: "/quotations", icon: FileText },
-  { name: "Orders", href: "/orders", icon: Calendar },
-  { name: "Projects", href: "/projects", icon: Briefcase },
-  { name: "Payments", href: "/payments", icon: CreditCard },
-  { name: "Services", href: "/services", icon: Sparkles },
-];
-
-const adminNavItems: NavItem[] = [
-  { name: "Team & Employees", href: "/employees", icon: UserCheck },
-  { name: "Audit Trail", href: "/audit-logs", icon: ShieldCheck },
-];
-
-const upcomingModules: { name: string; icon: React.ElementType }[] = [
-  { name: "Advanced Reports", icon: BarChart3 },
-  { name: "Settings", icon: Settings },
-];
+import { useLanguage } from "@/lib/i18n/language-context";
 
 interface SidebarProps {
   className?: string;
@@ -59,6 +32,29 @@ interface SidebarProps {
 
 export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }: SidebarProps) {
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const coreNavItems = [
+    { name: t.nav.dashboard, href: "/dashboard", icon: LayoutDashboard },
+    { name: t.nav.customers, href: "/customers", icon: Users },
+    { name: t.nav.leads, href: "/leads", icon: UserPlus },
+    { name: t.nav.sales, href: "/sales", icon: TrendingUp },
+    { name: t.nav.quotations, href: "/quotations", icon: FileText },
+    { name: t.nav.orders, href: "/orders", icon: Calendar },
+    { name: t.nav.projects, href: "/projects", icon: Briefcase },
+    { name: t.nav.payments, href: "/payments", icon: CreditCard },
+    { name: t.nav.services, href: "/services", icon: Sparkles },
+    { name: t.nav.settings, href: "/settings", icon: Settings },
+  ];
+
+  const adminNavItems = [
+    { name: t.nav.employees, href: "/employees", icon: UserCheck },
+    { name: t.nav.auditLogs, href: "/audit-logs", icon: ShieldCheck },
+  ];
+
+  const upcomingModules = [
+    { name: t.nav.advancedReports, icon: BarChart3 },
+  ];
 
   return (
     <aside
@@ -103,7 +99,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
         {/* Section 1: Core Workspace */}
         <div className="mb-7">
           <div className="px-3 mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#6b7c77] uppercase">
-            Core Workspace
+            {t.nav.coreWorkspace}
           </div>
           <nav className="space-y-1.5">
             {coreNavItems.map((item) => {
@@ -115,7 +111,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
 
               return (
                 <Link
-                  key={item.name}
+                  key={item.href}
                   href={item.href}
                   onClick={onClose}
                   className={cn(
@@ -142,7 +138,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
         {userRole === Role.ADMIN && (
           <div className="mb-7">
             <div className="px-3 mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#6b7c77] uppercase">
-              Management & Security
+              {t.nav.managementSecurity}
             </div>
             <nav className="space-y-1.5">
               {adminNavItems.map((item) => {
@@ -151,7 +147,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
 
                 return (
                   <Link
-                    key={item.name}
+                    key={item.href}
                     href={item.href}
                     onClick={onClose}
                     className={cn(
@@ -178,7 +174,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
         {/* Section 3: Upcoming Modules */}
         <div className="mb-6">
           <div className="px-3 mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#6b7c77] uppercase">
-            Upcoming Modules
+            {t.nav.upcomingModules}
           </div>
           <div className="space-y-1">
             {upcomingModules.map((item) => {
@@ -193,7 +189,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
                     <span className="text-xs font-normal">{item.name}</span>
                   </div>
                   <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#8a9994]">
-                    Soon
+                    {t.nav.soon}
                   </span>
                 </div>
               );
@@ -208,7 +204,7 @@ export function Sidebar({ className, onClose, isMobile, userRole = Role.ADMIN }:
           EmanCopys CRM
         </div>
         <p className="text-[11px] text-[#71807b] leading-tight mt-1 max-w-[200px]">
-          Web Design &amp; Digital Solutions Workspace
+          {t.nav.brandSubtitle}
         </p>
       </div>
     </aside>

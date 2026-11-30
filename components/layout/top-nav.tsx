@@ -12,8 +12,10 @@ import {
   LogOut,
   Home,
   Menu,
+  Settings,
 } from "lucide-react";
 import { Role } from "@/lib/generated/prisma/enums";
+import { useLanguage } from "@/lib/i18n/language-context";
 
 interface TopNavProps {
   user: {
@@ -26,6 +28,7 @@ interface TopNavProps {
 
 export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
   const pathname = usePathname();
+  const { language, setLanguage, t } = useLanguage();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -33,15 +36,28 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
     await signOut({ callbackUrl: "/login" });
   }
 
-  // Generate dynamic breadcrumb segments
+  // Generate dynamic breadcrumb segments with i18n
   function renderBreadcrumbs() {
     if (pathname === "/dashboard") {
       return (
         <div className="flex items-center gap-2 text-xs text-[#708078]">
           <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
-          <span className="font-semibold text-[#182922]">Dashboard</span>
+          <span className="font-semibold text-[#182922]">{t.nav.dashboard}</span>
+        </div>
+      );
+    }
+
+    if (pathname.startsWith("/settings")) {
+      return (
+        <div className="flex items-center gap-2 text-xs text-[#708078]">
+          <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
+            <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
+          </Link>
+          <span>{t.topNav.workspace}</span>
+          <span className="text-[#a0aca6]">&gt;</span>
+          <span className="font-semibold text-[#182922]">{t.nav.settings}</span>
         </div>
       );
     }
@@ -56,7 +72,7 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
           <Link
             href="/leads"
@@ -66,7 +82,7 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
                 : "font-semibold text-[#182922]"
             }
           >
-            Leads
+            {t.nav.leads}
           </Link>
           {isNew && (
             <>
@@ -99,7 +115,7 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
           <Link
             href="/customers"
@@ -109,7 +125,7 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
                 : "font-semibold text-[#182922]"
             }
           >
-            Customers
+            {t.nav.customers}
           </Link>
           {isNew && (
             <>
@@ -134,13 +150,13 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
           <Link
             href="/sales"
             className={isNew ? "hover:text-[#182922] transition-colors" : "font-semibold text-[#182922]"}
           >
-            Sales Pipeline
+            {t.nav.sales}
           </Link>
           {isNew && (
             <>
@@ -159,13 +175,13 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
           <Link
             href="/quotations"
             className={isNew ? "hover:text-[#182922] transition-colors" : "font-semibold text-[#182922]"}
           >
-            Quotations
+            {t.nav.quotations}
           </Link>
           {isNew && (
             <>
@@ -184,13 +200,13 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
           <Link
             href="/orders"
             className={isNew ? "hover:text-[#182922] transition-colors" : "font-semibold text-[#182922]"}
           >
-            Orders
+            {t.nav.orders}
           </Link>
           {isNew && (
             <>
@@ -208,10 +224,10 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
           <Link href="/projects" className="font-semibold text-[#182922]">
-            Website Production Projects
+            {t.nav.projects}
           </Link>
         </div>
       );
@@ -223,9 +239,9 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
-          <span className="font-semibold text-[#182922]">Payment Management</span>
+          <span className="font-semibold text-[#182922]">{t.nav.payments}</span>
         </div>
       );
     }
@@ -236,9 +252,9 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
-          <span className="font-semibold text-[#182922]">Additional Services</span>
+          <span className="font-semibold text-[#182922]">{t.nav.services}</span>
         </div>
       );
     }
@@ -251,13 +267,13 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
           <Link
             href="/employees"
             className={isNew || isEdit ? "hover:text-[#182922] transition-colors" : "font-semibold text-[#182922]"}
           >
-            Team & Employees
+            {t.nav.employees}
           </Link>
           {isNew && (
             <>
@@ -281,9 +297,9 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
           <Link href="/dashboard" className="hover:text-[#182922] transition-colors">
             <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
           </Link>
-          <span>Workspace</span>
+          <span>{t.topNav.workspace}</span>
           <span className="text-[#a0aca6]">&gt;</span>
-          <span className="font-semibold text-[#182922]">Audit Trail</span>
+          <span className="font-semibold text-[#182922]">{t.nav.auditLogs}</span>
         </div>
       );
     }
@@ -291,7 +307,7 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
     return (
       <div className="flex items-center gap-2 text-xs text-[#708078]">
         <Home className="w-3.5 h-3.5 text-[#8aa9a1]" />
-        <span>Workspace</span>
+        <span>{t.topNav.workspace}</span>
       </div>
     );
   }
@@ -328,14 +344,42 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
         </div>
       </div>
 
-      {/* Right side: Global Search, Notification Bell, User Avatar */}
+      {/* Right side: Language Switcher, Global Search, Notification Bell, User Avatar */}
       <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+        {/* Language Switcher Pill */}
+        <div className="flex items-center bg-white p-0.5 rounded-full border border-[#dcd5c7] shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setLanguage("de")}
+            title="Deutsch (Deutschland)"
+            className={`px-2 py-1 rounded-full text-[10px] font-bold transition-all cursor-pointer ${
+              language === "de"
+                ? "bg-[#1f4847] text-white shadow-2xs"
+                : "text-[#71807b] hover:text-[#0f0e0c]"
+            }`}
+          >
+            DE 🇩🇪
+          </button>
+          <button
+            type="button"
+            onClick={() => setLanguage("en")}
+            title="English (International)"
+            className={`px-2 py-1 rounded-full text-[10px] font-bold transition-all cursor-pointer ${
+              language === "en"
+                ? "bg-[#1f4847] text-white shadow-2xs"
+                : "text-[#71807b] hover:text-[#0f0e0c]"
+            }`}
+          >
+            EN 🇬🇧
+          </button>
+        </div>
+
         {/* Search Input Bar - responsive on mobile */}
-        <div className="relative w-32 xs:w-44 sm:w-64 lg:w-80">
+        <div className="relative w-28 xs:w-36 sm:w-60 lg:w-72">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8a9992] pointer-events-none" />
           <input
             type="text"
-            placeholder="Search..."
+            placeholder={t.topNav.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full h-9 sm:h-10 pl-8 sm:pl-10 pr-3 sm:pr-4 rounded-full border border-[#dcd5c7] bg-white text-xs text-[#0f0e0c] placeholder:text-[#9ea9a4] focus:outline-none focus:border-[#1f4847] focus:ring-1 focus:ring-[#1f4847] transition-all shadow-2xs"
@@ -346,8 +390,8 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
         <div className="relative">
           <button
             type="button"
-            className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-[#dcd5c7] flex items-center justify-center text-[#556660] hover:text-[#0f0e0c] hover:border-[#1f4847] transition-colors shadow-2xs"
-            aria-label="Notifications"
+            className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-[#dcd5c7] flex items-center justify-center text-[#556660] hover:text-[#0f0e0c] hover:border-[#1f4847] transition-colors shadow-2xs cursor-pointer"
+            aria-label={t.topNav.notifications}
           >
             <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             {/* Notification badge dot */}
@@ -371,7 +415,7 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
                 {user.name || "EmanCopys Admin"}
               </div>
               <div className="text-[10px] text-[#708078] leading-tight capitalize">
-                {user.role === Role.ADMIN ? "Admin" : "Employee"}
+                {user.role === Role.ADMIN ? t.topNav.adminRole : t.topNav.employeeRole}
               </div>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-[#708078] shrink-0" />
@@ -394,17 +438,26 @@ export function TopNav({ user, onOpenMobileMenu }: TopNavProps) {
                   </p>
                 </div>
 
-                <div className="px-3 py-1.5 text-[11px] text-[#8aa9a1] uppercase font-semibold">
-                  Account Role: {user.role}
+                <div className="px-3 py-1.5 text-[10px] text-[#8aa9a1] uppercase font-semibold">
+                  {t.topNav.accountRole}: {user.role === Role.ADMIN ? t.topNav.adminRole : t.topNav.employeeRole}
                 </div>
+
+                <Link
+                  href="/settings"
+                  onClick={() => setDropdownOpen(false)}
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-[#182922] hover:bg-[#faf8f5] transition-colors"
+                >
+                  <Settings className="w-4 h-4 text-[#71807b]" />
+                  <span>{t.nav.settings}</span>
+                </Link>
 
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
-                  <span>Sign Out</span>
+                  <span>{t.topNav.signOut}</span>
                 </button>
               </div>
             </>
